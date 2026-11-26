@@ -14,16 +14,20 @@ const colors = {
 };
 
 class Logger {
-  constructor(logFilePath = null) {
-    this.logFilePath = logFilePath || path.join(__dirname, '..', 'reports', 'execution.log');
+  constructor(options = {}) {
+    const opts = typeof options === 'string'
+      ? { logFilePath: options, append: false }
+      : (options || {});
+    this.logFilePath = opts.logFilePath || path.join(__dirname, '..', 'reports', 'execution.log');
     this.memoryLogs = [];
 
     const dir = path.dirname(this.logFilePath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    // Initialise le fichier de log
-    fs.writeFileSync(this.logFilePath, `=== OZEROUTE QA AUTOMATION LOG - ${new Date().toISOString()} ===\n\n`, 'utf8');
+    if (!opts.append || !fs.existsSync(this.logFilePath)) {
+      fs.writeFileSync(this.logFilePath, `=== OZEROUTE QA AUTOMATION LOG - ${new Date().toISOString()} ===\n\n`, 'utf8');
+    }
   }
 
   log(category, message, details = '') {

@@ -113,6 +113,18 @@ class BasePage {
     }).catch(() => {});
     this.logger.capture(`Capture enregistrée`, filePath);
   }
+
+  async checkHorizontalOverflow() {
+    return await this.page.evaluate(() => {
+      const scrollWidth = document.documentElement.scrollWidth;
+      const clientWidth = document.documentElement.clientWidth;
+      return {
+        scrollWidth,
+        clientWidth,
+        hasOverflow: scrollWidth > clientWidth + 2
+      };
+    });
+  }
 }
 
 module.exports = BasePage;

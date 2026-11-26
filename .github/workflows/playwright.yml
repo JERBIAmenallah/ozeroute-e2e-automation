@@ -11,7 +11,7 @@ jobs:
   test:
     timeout-minutes: 20
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,17 +28,17 @@ jobs:
       - name: Install Playwright Browsers & OS Dependencies
         run: npx playwright install --with-deps chromium
 
+      - name: Run REST API Integration Tests
+        run: node tests/api.test.js
+
+      - name: Run Performance Benchmark
+        run: node benchmark.js
+
       - name: Lancer les tests E2E Ozeroute
         run: node runner.js --all
         env:
           HEADLESS: 'true'
           BROWSER_CHANNEL: 'chromium'
-
-      - name: Run REST API Integration Tests
-        run: node tests/api.test.js
-
-      - name: Run Telemetry & Performance Benchmark
-        run: node benchmark.js
 
       - name: Archive Test Reports & Screenshots Artifacts
         uses: actions/upload-artifact@v4

@@ -122,6 +122,43 @@ class CheckoutPage extends BasePage {
     await this.clearOverlays();
     this.logger.pass('Formulaire /booking prêt pour le paiement Stripe');
   }
+
+  async getDisplayedTotalPrice() {
+    await this.clearOverlays();
+    return await this.page.evaluate(() => {
+      const text = (document.body.innerText || '').replace(/\u200B/g, '');
+      const totalMatch = text.match(/Prix[\s\xa0]*total[\s\S]{0,40}?(\d+[,.]\d+\s*€)/i)
+        || text.match(/Total[\s\xa0]*price[\s\S]{0,40}?(\d+[,.]\d+\s*€)/i);
+      if (totalMatch) return totalMatch[1].replace(/\s+/g, ' ').trim();
+      const anyEuro = text.match(/\d+[,.]\d+\s*€/g);
+      return anyEuro && anyEuro.length > 0 ? anyEuro[anyEuro.length - 1].replace(/\s+/g, ' ').trim() : null;
+    });
+  }
+
+  async testEmptySubmitValidation() {
+    await this.clearOverlays();
+    const payBtn = this.page.locator('button:has-text("Payer"), button:has-text("Pay")').first();
+    await payBtn.waitFor({ state: 'visible', timeout: 8000 });
+    await this.showStep('Test validation /booking à vide (clic Payer sans saisie)', payBtn);
+    this.logger.info('Clic sur Payer avec formulaire vide pour vérifier les messages obligatoires');
+    await payBtn.click();
+    await this.page.waitForTimeout(1000);
+
+    const stayedOnBooking = this.page.url().includes('/booking');
+    const errors = await this.page.evaluate(() => {
+      const els = Array.from(document.querySelectorAll('.Mui-error, .MuiFormHelperText-root, [role="alert"]:not(#__next-route-announcer__)'));
+      return [...new Set(
+        els
+          .filter(el => el.offsetParent !== null || el.getBoundingClientRect().height > 0)
+          .map(el => (el.innerText || '').replace(/\u200B/g, '').trim())
+          .filter(txt => txt.length > 3 && !/Ozeroute - Airport Transfer/i.test(txt))
+      )];
+    });
+
+    const hasEnglishLeak = errors.some(e => /Invalid phone number/i.test(e));
+    const hasFrenchTypo = errors.some(e => /Le champs /i.test(e));
+    return { stayedOnBooking, errors, hasEnglishLeak, hasFrenchTypo };
+  }
 }
 
 module.exports = CheckoutPage;

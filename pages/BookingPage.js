@@ -211,6 +211,19 @@ class BookingPage extends BasePage {
     return reachedBooking;
   }
 
+  async verifyEnglishOffers() {
+    return await this.page.evaluate(() => {
+      const bodyText = document.body.innerText || '';
+      const regex = /Economy Shuttle|Private transfer|Best price|Best comfort|Choose|Select/gi;
+      const matches = bodyText.match(regex) || [];
+      const uniqueMatched = [...new Set(matches.map(m => m.trim()))];
+      return {
+        hasEnglishLabels: uniqueMatched.length > 0,
+        matched: uniqueMatched
+      };
+    });
+  }
+
   async inspectDisplayedPricesAndDistance() {
     await this.clearOverlays();
     return await this.page.evaluate(() => {

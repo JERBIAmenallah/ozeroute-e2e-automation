@@ -22,8 +22,6 @@
       }
     },
     "expected": {
-      "shouldReachVehicles": true,
-      "shouldReachCheckout": true,
       "screenshot": "parcours_nominal.png"
     }
   },
@@ -41,7 +39,6 @@
       "passengers": { "adults": 2, "children": 0, "babies": 0 }
     },
     "expected": {
-      "shouldDisplayOffers": true,
       "screenshot": "flux_acces_direct.png"
     }
   },
@@ -62,7 +59,6 @@
       "vehicleTab": "shuttle"
     },
     "expected": {
-      "shouldReachCheckout": true,
       "screenshot": "parcours_navette_beauvais.png"
     }
   },
@@ -83,7 +79,6 @@
     },
     "expected": {
       "urlContains": "/en",
-      "shouldDisplayEnglishUI": true,
       "screenshot": "parcours_multilingue_en.png"
     }
   },
@@ -147,7 +142,6 @@
     "expected": {
       "anomalyId": "BUG-0KM",
       "severity": "CRITIQUE (P1)",
-      "expectedBuggyPrice": "31,25",
       "screenshot": "03_bug_metier_orly_orly_0km_31euros.png"
     }
   },
@@ -166,8 +160,7 @@
     },
     "expected": {
       "anomalyId": "BUG-UI-TYPO",
-      "severity": "MINEUR (P3)",
-      "expectedTypoString": "Faut avoir au moin un adulte",
+      "severity": "MINEURE (P3)",
       "screenshot": "validation_champs_requis.png"
     }
   },
@@ -208,8 +201,43 @@
     "expected": {
       "anomalyId": "SEC-CORS-HEADERS",
       "severity": "ÉLEVÉE (P1)",
-      "checkoutStillFunctional": true,
       "screenshot": "affichage_responsive.png"
+    }
+  },
+  {
+    "id": "audit_validation_checkout_booking",
+    "title": "Test 11 : Validation formulaire /booking à vide (fautes 'Le champs' + message anglais)",
+    "category": "Bugs trouvés",
+    "type": "checkout_validation_flow",
+    "enabled": true,
+    "viewport": "desktop",
+    "locale": "fr",
+    "input": {
+      "preset": "bva_disneyland",
+      "daysAhead": 5,
+      "passengers": { "adults": 2, "children": 0, "babies": 0 }
+    },
+    "expected": {
+      "anomalyId": "BUG-BOOKING-I18N",
+      "severity": "MOYENNE (P2)",
+      "screenshot": "checkout_validation_errors.png"
+    }
+  },
+  {
+    "id": "parcours_mobile_responsive",
+    "title": "Test 12 : Parcours mobile (390x844) Accueil -> Offres -> /booking",
+    "category": "Responsive Mobile",
+    "type": "mobile_e2e_flow",
+    "enabled": true,
+    "viewport": "mobile",
+    "locale": "fr",
+    "input": {
+      "preset": "bva_disneyland",
+      "daysAhead": 5,
+      "passengers": { "adults": 2, "children": 0, "babies": 0 }
+    },
+    "expected": {
+      "screenshot": "parcours_mobile_booking.png"
     }
   }
 ]

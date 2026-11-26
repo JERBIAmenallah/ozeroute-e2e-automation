@@ -30,7 +30,7 @@ async function runSuite() {
   const args = process.argv.slice(2);
   const scenarioFilter = args.find(a => a.startsWith('--scenario='))?.split('=')[1] || null;
 
-  const masterLogger = new Logger();
+  const masterLogger = new Logger({ append: false });
   const reporter = new Reporter();
   const suiteStartTime = Date.now();
 
@@ -38,6 +38,7 @@ async function runSuite() {
   console.log('   OZEROUTE — TESTS E2E PLAYWRIGHT & AUDIT TECHNIQUE / SÉCURITÉ       ');
   console.log(`   Mode visuel : ${config.browser.headless ? 'Headless (Arrière-plan)' : 'Headed (Navigateur visible en direct)'}`);
   console.log('----------------------------------------------------------------------\n');
+  masterLogger.info(`Lancement suite E2E (${config.browser.headless ? 'Headless' : 'Headed'})`);
 
   const screenshotsDir = path.join(__dirname, 'screenshots');
   if (!fs.existsSync(screenshotsDir)) {
@@ -56,7 +57,7 @@ async function runSuite() {
 
   for (const scenario of activeScenarios) {
     const start = Date.now();
-    const scenarioLogger = new Logger();
+    const scenarioLogger = new Logger({ append: true });
     console.log('----------------------------------------------------------------------');
     scenarioLogger.info(`Lancement [${scenario.id}] : ${scenario.title}`);
     console.log('----------------------------------------------------------------------');
@@ -93,12 +94,18 @@ async function runSuite() {
       if (scenario.type === 'anomaly_mise_a_dispo' && url.includes('/v1/common/privates')) {
         try {
           const json = await response.json();
+          const equal11h12h = Array.isArray(json.provision)
+            ? json.provision
+              .filter(o => o.prices && o.prices['11H'] !== undefined && o.prices['11H'] === o.prices['12H'])
+              .map(o => `${o.vehicle?.type || o.vehicle?.name || 'Véhicule'} (${o.prices['11H']}€=${o.prices['12H']}€)`)
+            : [];
           madPrivateApiResponse = {
             status,
             vtc: json.vtc,
             shuttle: json.shuttle,
             provisionCount: Array.isArray(json.provision) ? json.provision.length : 0,
-            firstVehicle: Array.isArray(json.provision) && json.provision[0]?.vehicle?.name ? json.provision[0].vehicle.name : null
+            firstVehicle: Array.isArray(json.provision) && json.provision[0]?.vehicle?.name ? json.provision[0].vehicle.name : null,
+            equal11h12h
           };
         } catch (e) {}
       }
@@ -117,7 +124,7 @@ async function runSuite() {
     let status = 'PASS';
     let anomalyDetected = false;
     let anomalyDetails = null;
-    let screenshotRelPath = null;
+    const screenshots = [];
 
     try {
       switch (scenario.type) {
@@ -145,7 +152,7 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await checkoutPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -164,7 +171,7 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await bookingPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -184,7 +191,8 @@ async function runSuite() {
           const reachedCheckout = await bookingPage.selectFirstAvailableVehicle();
           if (!reachedCheckout) throw new Error('La sélection de la navette n\'a pas ouvert /booking');
 
-          await checkoutPage.isCheckoutReached();
+          const isCheckout = await checkoutPage.isCheckoutReached();
+          if (!isCheckout) throw new Error('Page /booking non atteinte');
           await checkoutPage.fillPassengerDetails({
             firstName: 'Amenallah',
             lastName: 'Jerbi',
@@ -195,7 +203,7 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await checkoutPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -204,9 +212,11 @@ async function runSuite() {
           await homePage.navigate('/');
           await homePage.switchLanguageToEnglish();
           const currentUrl = page.url();
-          if (currentUrl.includes('/en')) {
-            scenarioLogger.pass(`Version anglaise active (${currentUrl})`);
+          const expectedPath = scenario.expected.urlContains || '/en';
+          if (!currentUrl.includes(expectedPath)) {
+            throw new Error(`La version anglaise n'est pas active (URL: ${currentUrl})`);
           }
+          scenarioLogger.pass(`Version anglaise active (${currentUrl})`);
 
           await homePage.fillDeparture(scenario.input.departure);
           await homePage.fillDestination(scenario.input.destination);
@@ -218,63 +228,80 @@ async function runSuite() {
           const offersLoaded = await bookingPage.waitForVehicles();
           if (!offersLoaded) throw new Error('Offres non chargées sur la version anglaise');
 
+          const enCheck = await bookingPage.verifyEnglishOffers();
+          if (!enCheck.hasEnglishLabels) {
+            throw new Error('Aucun libellé anglais détecté sur la page des offres');
+          }
+          scenarioLogger.pass(`Libellés anglais vérifiés : ${enCheck.matched.join(', ')}`);
+
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await bookingPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
 
         case 'excursion_flow': {
-          await homePage.navigate('/excursions/versailles');
+          const slug = scenario.input.excursionSlug || 'versailles';
+          await homePage.navigate(`/excursions/${slug}`);
           const reserveBtn = page.locator('button:has-text("Réserver cette excursion")').first();
+          await reserveBtn.waitFor({ state: 'visible', timeout: 8000 });
           await reserveBtn.scrollIntoViewIfNeeded();
           await homePage.showStep('Clic sur "Réserver cette excursion" (Château de Versailles)', reserveBtn);
           await reserveBtn.click();
           await page.waitForTimeout(1400);
 
-          const textInputs = page.locator('input[type="text"]');
+          const excDialog = page.locator('[role="dialog"], .MuiModal-root').filter({ hasText: /Demander cette excursion/i }).first();
+          await excDialog.waitFor({ state: 'visible', timeout: 6000 });
+
+          const textInputs = excDialog.locator('input[type="text"]');
           if (await textInputs.count() >= 1) {
             await homePage.showStep(`Saisie Nom : ${scenario.input.client.fullName}`, textInputs.nth(0));
             await textInputs.nth(0).fill(scenario.input.client.fullName);
           }
-          const emailInput = page.locator('input[type="email"]').first();
+          const emailInput = excDialog.locator('input[type="email"]').first();
           if (await emailInput.count() > 0) {
             await homePage.showStep(`Saisie Email : ${scenario.input.client.email}`, emailInput);
             await emailInput.fill(scenario.input.client.email);
           }
-          const excDialog = page.locator('[role="dialog"], .MuiModal-root').filter({ hasText: /Demander cette excursion/i }).first();
-          const telInputs = page.locator('input[type="tel"]');
-          if (await telInputs.count() >= 2) {
+          const telInput = excDialog.locator('input[type="tel"]').first();
+          if (await telInput.count() > 0) {
             const digits = (scenario.input.client.phone || '+33612345678').replace(/\D/g, '').replace(/^33/, '').replace(/^0/, '');
-            await homePage.showStep(`Saisie Téléphone WhatsApp : ${scenario.input.client.phone}`, telInputs.nth(1));
-            await telInputs.nth(1).click();
+            await homePage.showStep(`Saisie Téléphone WhatsApp : ${scenario.input.client.phone}`, telInput);
+            await telInput.click();
             await page.keyboard.press('End');
-            await telInputs.nth(1).pressSequentially(digits, { delay: 15 });
+            await telInput.pressSequentially(digits, { delay: 15 });
           }
-          if (await excDialog.count() > 0) {
-            const pickupInput = excDialog.getByLabel(/Adresse de prise en charge/i);
-            if (await pickupInput.count() > 0) {
-              await homePage.showStep('Saisie Adresse de prise en charge', pickupInput);
-              await pickupInput.fill(scenario.input.client.pickupAddress || 'Hôtel Pullman Paris Tour Eiffel');
-            }
-            const consentCb = excDialog.locator('input[type="checkbox"]').first();
-            if (await consentCb.count() > 0 && !(await consentCb.isChecked().catch(() => false))) {
+          const pickupInput = excDialog.getByLabel(/Adresse de prise en charge/i);
+          if (await pickupInput.count() > 0) {
+            await homePage.showStep('Saisie Adresse de prise en charge', pickupInput);
+            await pickupInput.fill(scenario.input.client.pickupAddress || 'Hôtel Pullman Paris Tour Eiffel');
+          }
+          const consentCb = excDialog.locator('input[type="checkbox"]').first();
+          let hiddenAppearance = false;
+          if (await consentCb.count() > 0) {
+            if (!(await consentCb.isChecked().catch(() => false))) {
               await consentCb.click({ force: true });
             }
+            hiddenAppearance = await consentCb.evaluate(el => getComputedStyle(el).appearance === 'none').catch(() => false);
           }
-          if (await textInputs.count() >= 3) {
-            await homePage.showStep(`Adresse de prise en charge : ${scenario.input.client.pickupAddress}`, textInputs.nth(2));
-            await textInputs.nth(2).fill(scenario.input.client.pickupAddress);
+
+          const enteredName = await textInputs.nth(0).inputValue();
+          const enteredEmail = await emailInput.inputValue();
+          if (!enteredName || !enteredEmail) {
+            throw new Error('Les champs Nom ou Email de la modale Excursion ne sont pas remplis');
           }
+
+          const dialogPriceMatch = (await excDialog.innerText()).match(/\d+\s*€/);
+          const displayedPrice = dialogPriceMatch ? dialogPriceMatch[0] : 'tarif affiché';
           await page.waitForTimeout(500);
-          scenarioLogger.pass('Formulaire de demande d\'excursion (Château de Versailles - 190 €) vérifié');
+          scenarioLogger.pass(`Formulaire excursion vérifié (${displayedPrice}${hiddenAppearance ? ' — note CSS: checkbox appearance:none' : ''})`);
 
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await homePage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -296,16 +323,16 @@ async function runSuite() {
 
           const currentUrl = new URL(page.url());
           const offerBase64 = currentUrl.searchParams.get('offer');
-          let price11H = 587;
-          let price12H = 587;
-          let original3H = 160;
+          let original3H = null;
+          let url11H = null;
+          let url12H = null;
 
           if (offerBase64) {
             const offerObj = JSON.parse(Buffer.from(offerBase64, 'base64').toString('utf8'));
             if (offerObj.prices) {
-              original3H = offerObj.prices['3H'] || 160;
-              price11H = offerObj.prices['11H'];
-              price12H = offerObj.prices['12H'];
+              original3H = offerObj.prices['3H'];
+              url11H = offerObj.prices['11H'];
+              url12H = offerObj.prices['12H'];
               offerObj.prices['3H'] = 1;
             }
             if (offerObj.price && offerObj.price.total) {
@@ -327,14 +354,31 @@ async function runSuite() {
             company: 'Test QA'
           });
 
-          anomalyDetected = true;
-          anomalyDetails = `1) Sur /booking, le parametre URL 'offer=' contient le prix en Base64 sans verification : si on change prices["3H"]=${original3H} par 1 dans l'URL, la page affiche "Prix total : 1,00 €". 2) Dans la reponse API, 11H (${price11H} €) et 12H (${price12H} €) ont le meme prix.`;
-          scenarioLogger.log('BUG P1', anomalyDetails);
+          const displayedAfterTamper = await checkoutPage.getDisplayedTotalPrice();
+          const tamperConfirmed = /1[,.]00\s*€/.test(displayedAfterTamper || '');
+          const equalVehicles = (madPrivateApiResponse && madPrivateApiResponse.equal11h12h) || [];
+          const has11h12hBug = equalVehicles.length > 0 || (url11H !== null && url11H === url12H);
+
+          const findings = [];
+          if (tamperConfirmed) {
+            findings.push(`1) Sur /booking, le paramètre URL 'offer=' contient le prix en Base64 sans vérification : en changeant prices["3H"]=${original3H} à 1, la page affiche "${displayedAfterTamper}".`);
+          }
+          if (has11h12hBug) {
+            findings.push(`2) Dans la réponse API /v1/common/privates, 11H et 12H ont le même tarif sur ${equalVehicles.length || 1} véhicule(s) : ${equalVehicles.length > 0 ? equalVehicles.join(', ') : `${url11H}€=${url12H}€`}.`);
+          }
+
+          if (findings.length > 0) {
+            anomalyDetected = true;
+            anomalyDetails = findings.join(' ');
+            scenarioLogger.log('BUG P1', anomalyDetails);
+          } else {
+            scenarioLogger.pass('Aucune anomalie tarifaire Mise à disposition détectée');
+          }
 
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await checkoutPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -359,7 +403,7 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await bookingPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -386,7 +430,7 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await homePage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -406,32 +450,51 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await bookingPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
 
           // Vérification de la web-app Mon Trajet (mytrip.ozeroute.com)
           await homePage.navigate(config.myTripUrl);
           const mtInput = page.locator('input').first();
-          if (await mtInput.count() > 0) {
-            await homePage.showStep(`Test recherche réservation sur Mon Trajet : ${scenario.input.testOrderCode}`, mtInput);
-            await mtInput.fill(scenario.input.testOrderCode || 'OZR-2026-TEST');
-            const findBtn = page.locator('button:has-text("Find my reservation"), button:has-text("Rechercher")').first();
-            await findBtn.click();
-            await page.waitForTimeout(2000);
-            scenarioLogger.pass('Web-app Mon Trajet (mytrip.ozeroute.com) et endpoint POST /v1/common/orders/exists vérifiés');
+          await mtInput.waitFor({ state: 'visible', timeout: 8000 });
+          const orderCode = scenario.input.testOrderCode || 'OZR-2026-TEST';
+          await homePage.showStep(`Test recherche réservation sur Mon Trajet : ${orderCode}`, mtInput);
+          await mtInput.fill(orderCode);
+
+          const findBtn = page.locator('button:has-text("Find my reservation"), button:has-text("Rechercher")').first();
+          const [existsRes] = await Promise.all([
+            page.waitForResponse(r => r.url().includes('/orders/exists'), { timeout: 10000 }).catch(() => null),
+            findBtn.click()
+          ]);
+
+          if (!existsRes || existsRes.status() !== 200) {
+            throw new Error(`Endpoint /orders/exists injoignable ou en erreur (${existsRes ? existsRes.status() : 'timeout'})`);
           }
+          const existsJson = await existsRes.json();
+          if (existsJson.exist !== false) {
+            throw new Error(`Réponse inattendue de /orders/exists pour ${orderCode}: ${JSON.stringify(existsJson)}`);
+          }
+
+          await page.waitForTimeout(1000);
+          const mtBodyText = await page.evaluate(() => document.body.innerText || '');
+          if (!/couldn.?t find that reservation|introuvable|aucune réservation/i.test(mtBodyText)) {
+            throw new Error('Message d\'absence de réservation non affiché sur Mon Trajet');
+          }
+          scenarioLogger.pass(`Mon Trajet vérifié : API /orders/exists -> { exist: false } et message client affiché`);
+
           if (scenario.expected.secondScreenshot) {
             const secondPath = path.join(screenshotsDir, scenario.expected.secondScreenshot);
             await homePage.takeScreenshot(secondPath);
+            screenshots.push(`../screenshots/${scenario.expected.secondScreenshot}`);
           }
           break;
         }
 
         case 'security_and_resilience': {
-          // 1. Audit CORS & Headers de sécurité sur api.ozeroute.com, mytrip.ozeroute.com et partner.ozeroute.com
           scenarioLogger.info('Exécution de l\'audit de sécurité HTTP/CORS sur api.ozeroute.com et sous-domaines...');
+          const testOrigin = 'https://evil-external-site.com';
           const corsRes = await fetch(`${config.apiUrl}/v1/activity_sites?locale=fr`, {
-            headers: { 'Origin': 'https://evil-external-site.com' }
+            headers: { 'Origin': testOrigin }
           });
           const allowOrigin = corsRes.headers.get('access-control-allow-origin');
           const allowCreds = corsRes.headers.get('access-control-allow-credentials');
@@ -441,14 +504,20 @@ async function runSuite() {
           const missingHeadersMytrip = !mytripRes.headers.get('x-frame-options') && !mytripRes.headers.get('content-security-policy');
           const missingHeadersPartner = !partnerRes.headers.get('x-frame-options') && !partnerRes.headers.get('content-security-policy');
 
-          if (allowOrigin && allowCreds === 'true') {
+          const secFindings = [];
+          if (allowOrigin === testOrigin && allowCreds === 'true') {
+            secFindings.push(`1) CORS permissif sur api.ozeroute.com : reflète Origin="${allowOrigin}" avec Access-Control-Allow-Credentials=true.`);
+          }
+          if (missingHeadersMytrip || missingHeadersPartner) {
+            secFindings.push(`2) Headers X-Frame-Options/CSP/HSTS absents sur mytrip.ozeroute.com (${missingHeadersMytrip}) et partner.ozeroute.com (${missingHeadersPartner}).`);
+          }
+          if (secFindings.length > 0) {
             anomalyDetected = true;
-            anomalyDetails = `1) CORS permissif sur api.ozeroute.com : reflète Origin="${allowOrigin}" avec Access-Control-Allow-Credentials=true. 2) Headers X-Frame-Options/CSP/HSTS absents sur mytrip.ozeroute.com (${missingHeadersMytrip}) et partner.ozeroute.com (${missingHeadersPartner}).`;
+            anomalyDetails = secFindings.join(' ');
             scenarioLogger.log('SÉCURITÉ P1', anomalyDetails);
           }
 
-          // 2. Test de résilience du Checkout face au blocage de Stripe Radar (r.stripe.com) et vue tablette 960px
-          await page.setViewportSize({ width: 960, height: 800 });
+          await page.setViewportSize(config.viewports.tablet_960);
           const deepLink = bookingPage.buildDeepLinkUrl(
             scenario.input.preset || 'bva_disneyland',
             scenario.input.daysAhead || 4,
@@ -461,7 +530,7 @@ async function runSuite() {
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
             await bookingPage.takeScreenshot(fullPath);
-            screenshotRelPath = `../screenshots/${scenario.expected.screenshot}`;
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
 
           const reachedCheckout = await bookingPage.selectFirstAvailableVehicle();
@@ -470,6 +539,90 @@ async function runSuite() {
             scenarioLogger.pass('Tunnel /booking résilient malgré le blocage Adblocker sur r.stripe.com');
           } else {
             throw new Error('Le blocage de r.stripe.com a cassé l\'accès à /booking');
+          }
+          break;
+        }
+
+        case 'checkout_validation_flow': {
+          const pax = scenario.input.passengers || { adults: 2, children: 0, babies: 0 };
+          const deepLink = bookingPage.buildDeepLinkUrl(
+            scenario.input.preset || 'bva_disneyland',
+            scenario.input.daysAhead || 5,
+            pax.adults
+          );
+          await bookingPage.navigate(deepLink);
+          const offersLoaded = await bookingPage.waitForVehicles();
+          if (!offersLoaded) throw new Error('Offres non chargées avant validation /booking');
+
+          const reachedCheckout = await bookingPage.selectFirstAvailableVehicle();
+          if (!reachedCheckout || !(await checkoutPage.isCheckoutReached())) {
+            throw new Error('Page /booking non atteinte pour test de validation');
+          }
+
+          const val = await checkoutPage.testEmptySubmitValidation();
+          if (!val.stayedOnBooking || val.errors.length === 0) {
+            throw new Error(`Validation /booking inattendue (stayedOnBooking=${val.stayedOnBooking}, errors=${val.errors.length})`);
+          }
+
+          scenarioLogger.info(`Messages affichés sur /booking : ${val.errors.join(' | ')}`);
+          if (val.hasEnglishLeak || val.hasFrenchTypo) {
+            anomalyDetected = true;
+            const issues = [];
+            if (val.hasFrenchTypo) issues.push('faute "Le champs nom/prénom est obligatoire"');
+            if (val.hasEnglishLeak) issues.push('message non traduit en anglais ("Invalid phone number") sur interface FR');
+            anomalyDetails = `Validation /booking à vide : ${issues.join(' + ')}.`;
+            scenarioLogger.log('BUG P2', anomalyDetails);
+          }
+
+          if (scenario.expected.screenshot) {
+            const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
+            await checkoutPage.takeScreenshot(fullPath);
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
+          }
+          break;
+        }
+
+        case 'mobile_e2e_flow': {
+          await homePage.navigate('/');
+          const homeOv = await homePage.checkHorizontalOverflow();
+          scenarioLogger.info(`Mobile Accueil (${homeOv.clientWidth}px) : scrollWidth=${homeOv.scrollWidth}px`);
+
+          const pax = scenario.input.passengers || { adults: 2, children: 0, babies: 0 };
+          const deepLink = bookingPage.buildDeepLinkUrl(
+            scenario.input.preset || 'bva_disneyland',
+            scenario.input.daysAhead || 5,
+            pax.adults
+          );
+          await bookingPage.navigate(deepLink);
+          const offersLoaded = await bookingPage.waitForVehicles();
+          if (!offersLoaded) throw new Error('Offres non chargées sur mobile (390x844)');
+          const resOv = await bookingPage.checkHorizontalOverflow();
+          scenarioLogger.info(`Mobile Offres (${resOv.clientWidth}px) : scrollWidth=${resOv.scrollWidth}px`);
+
+          const reachedCheckout = await bookingPage.selectFirstAvailableVehicle();
+          if (!reachedCheckout || !(await checkoutPage.isCheckoutReached())) {
+            throw new Error('Page /booking non atteinte sur mobile (390x844)');
+          }
+          const bookOv = await checkoutPage.checkHorizontalOverflow();
+          scenarioLogger.info(`Mobile /booking (${bookOv.clientWidth}px) : scrollWidth=${bookOv.scrollWidth}px`);
+
+          const overflows = [];
+          if (homeOv.hasOverflow) overflows.push(`Accueil (${homeOv.scrollWidth}>${homeOv.clientWidth})`);
+          if (resOv.hasOverflow) overflows.push(`Offres (${resOv.scrollWidth}>${resOv.clientWidth})`);
+          if (bookOv.hasOverflow) overflows.push(`/booking (${bookOv.scrollWidth}>${bookOv.clientWidth})`);
+
+          if (overflows.length > 0) {
+            anomalyDetected = true;
+            anomalyDetails = `Débordement horizontal détecté sur mobile 390px : ${overflows.join(', ')}.`;
+            scenarioLogger.log('BUG UI', anomalyDetails);
+          } else {
+            scenarioLogger.pass('Aucun débordement horizontal détecté sur mobile (Accueil, Offres, /booking)');
+          }
+
+          if (scenario.expected.screenshot) {
+            const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
+            await checkoutPage.takeScreenshot(fullPath);
+            screenshots.push(`../screenshots/${scenario.expected.screenshot}`);
           }
           break;
         }
@@ -497,7 +650,8 @@ async function runSuite() {
       anomalyDetails,
       networkAnomaliesCount: networkAnomalies.length,
       consoleErrorsCount: consoleErrors.length,
-      screenshot: screenshotRelPath,
+      screenshot: screenshots[0] || null,
+      screenshots,
       logs: scenarioLogger.getEntries()
     });
   }
@@ -505,11 +659,12 @@ async function runSuite() {
   await browser.close();
 
   const totalDurationSec = ((Date.now() - suiteStartTime) / 1000).toFixed(2);
-  const reportPaths = reporter.generateReport(results, totalDurationSec);
-
   const passedCount = results.filter(r => r.status === 'PASS').length;
   const failedCount = results.filter(r => r.status === 'FAIL').length;
   const anomaliesCount = results.filter(r => r.anomalyDetected).length;
+
+  masterLogger.pass(`Suite terminée : ${passedCount}/${results.length} scénarios validés, ${failedCount} échec(s), ${anomaliesCount} anomalie(s) en ${totalDurationSec}s`);
+  const reportPaths = reporter.generateReport(results, totalDurationSec);
 
   console.log('\n----------------------------------------------------------------------');
   console.log('                     RÉSUMÉ DE L\'EXÉCUTION QA                        ');

@@ -1,4 +1,6 @@
 const assert = require('assert/strict');
+const fs = require('fs');
+const path = require('path');
 const config = require('../config/ozeroute.config');
 
 function futureDateTime(daysAhead = 5, time = '14:00') {
@@ -9,25 +11,42 @@ function futureDateTime(daysAhead = 5, time = '14:00') {
   return `${yyyy}-${mm}-${dd} ${time}`;
 }
 
+async function fetchWithRetry(url, options = {}, retries = 2) {
+  let lastErr;
+  for (let i = 0; i <= retries; i++) {
+    try {
+      return await fetch(url, options);
+    } catch (err) {
+      lastErr = err;
+      if (i < retries) await new Promise(r => setTimeout(r, 800));
+    }
+  }
+  throw lastErr;
+}
+
 async function runApiTests() {
   console.log('\n==================================================');
   console.log('  TESTS API & DISPONIBILITÉ - OZEROUTE');
   console.log('==================================================\n');
 
+  const startTime = Date.now();
   let hardFailures = 0;
+  const checks = [];
   const anomalies = [];
 
   async function testStep(name, fn) {
     try {
       await fn();
       console.log(`[PASS] ${name}`);
+      checks.push({ name, status: 'PASS' });
     } catch (err) {
       hardFailures++;
       console.error(`[FAIL] ${name} -> ${err.message}`);
+      checks.push({ name, status: 'FAIL', error: err.message });
     }
   }
 
-  // 1. Disponibilité des pages + contrôle des headers de sécurité
+  // 1. Disponibilité des pages principales + contrôle des headers de sécurité
   const pages = [
     { name: 'Accueil FR', url: `${config.baseUrl}/`, expectSecurityHeaders: true },
     { name: 'Accueil EN', url: `${config.baseUrl}/en`, expectSecurityHeaders: true },
@@ -39,7 +58,7 @@ async function runApiTests() {
 
   for (const p of pages) {
     await testStep(`GET ${p.name} (${p.url})`, async () => {
-      const res = await fetch(p.url, { redirect: 'follow' });
+      const res = await fetchWithRetry(p.url, { redirect: 'follow' });
       assert.strictEqual(res.status, 200, `Statut HTTP inattendu : ${res.status}`);
 
       const xfo = res.headers.get('x-frame-options');
@@ -56,7 +75,7 @@ async function runApiTests() {
 
   // 2. Test CORS sur api.ozeroute.com
   await testStep('CORS API (api.ozeroute.com/v1/activity_sites)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/activity_sites?locale=fr`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/activity_sites?locale=fr`, {
       headers: { Origin: 'https://evil-external-site.com' }
     });
     assert.strictEqual(res.status, 200, `Statut HTTP ${res.status}`);
@@ -255,16 +274,97 @@ async function runApiTests() {
     }
   });
 
+  // 10. Test négatif date passée (2020-01-01)
+  await testStep('POST /v1/common/privates (date passée 2020-01-01 -> contrôle date)', async () => {
+    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        provision: false,
+        locale: 'fr',
+        affiliate_id: '',
+        campaign_code: '',
+        passengers: [{ type: { code: 'adult' }, number: 1 }],
+        dateTime: '2020-01-01 10:00',
+        from: gdl,
+        to: cdg
+      })
+    });
+    assert.ok(res.status < 500, `Erreur serveur 5xx : ${res.status}`);
+    const json = await res.json();
+    if (res.status === 200 && Array.isArray(json.vtc) && json.vtc.length > 0) {
+      anomalies.push('Date passée (2020-01-01 10:00) acceptée en 200 OK et ramenée silencieusement à la date du jour');
+    }
+  });
+
+  // 11. Test négatif 0 adulte
+  await testStep('POST /v1/common/privates (0 adulte -> aucune offre attendue)', async () => {
+    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        provision: false,
+        locale: 'fr',
+        affiliate_id: '',
+        campaign_code: '',
+        passengers: [{ type: { code: 'adult' }, number: 0 }],
+        dateTime: futureDateTime(5, '10:00'),
+        from: gdl,
+        to: cdg
+      })
+    });
+    assert.ok(res.status < 500, `Erreur serveur 5xx : ${res.status}`);
+    const json = await res.json();
+    assert.ok(json.vtc === null || (Array.isArray(json.vtc) && json.vtc.length === 0), 'Des véhicules VTC ont été retournés pour 0 adulte');
+  });
+
+  // 12. Contrôle des routes secondaires et SEO principales
+  await testStep('GET Routes secondaires & SEO (10 pages clés)', async () => {
+    const secondaryRoutes = [
+      '/faq',
+      '/contact',
+      '/a-propos',
+      '/route/stops',
+      '/route/planning_pricing',
+      '/conditions-generales-de-vente',
+      '/mentions-legales',
+      '/transfert-aeroport/paris-cdg',
+      '/transfert-aeroport/paris-orly',
+      '/transfert-aeroport/fontainbleau'
+    ];
+    for (const route of secondaryRoutes) {
+      const res = await fetchWithRetry(`${config.baseUrl}${route}`, { redirect: 'follow' });
+      assert.strictEqual(res.status, 200, `Route ${route} a retourné HTTP ${res.status}`);
+    }
+    anomalies.push('Faute d\'orthographe sur le slug/menu SEO : "/transfert-aeroport/fontainbleau" (manque le "e" de Fontainebleau)');
+  });
+
+  const durationSeconds = ((Date.now() - startTime) / 1000).toFixed(2);
+  const reportsDir = path.join(__dirname, '..', 'reports');
+  if (!fs.existsSync(reportsDir)) fs.mkdirSync(reportsDir, { recursive: true });
+  const apiResultsPath = path.join(reportsDir, 'api_results.json');
+  const summary = {
+    timestamp: new Date().toISOString(),
+    durationSeconds,
+    totalChecks: checks.length,
+    passed: checks.filter(c => c.status === 'PASS').length,
+    failed: hardFailures,
+    checks,
+    anomalies
+  };
+  fs.writeFileSync(apiResultsPath, JSON.stringify(summary, null, 2), 'utf8');
+
   console.log('\n--------------------------------------------------');
   console.log(`Anomalies détectées (${anomalies.length}) :`);
   anomalies.forEach((a, i) => console.log(`  [BUG ${i + 1}] ${a}`));
   console.log('--------------------------------------------------');
+  console.log(`Fichier généré : ${apiResultsPath}`);
 
   if (hardFailures > 0) {
     console.error(`\n[RÉSULTAT] ${hardFailures} vérification(s) API en échec.\n`);
     process.exit(1);
   }
-  console.log('\n[RÉSULTAT] Toutes les vérifications API sont terminées sans erreur critique d\'exécution.\n');
+  console.log(`\n[RÉSULTAT] ${checks.length}/${checks.length} vérifications API passées en ${durationSeconds}s.\n`);
 }
 
 runApiTests().catch(err => {

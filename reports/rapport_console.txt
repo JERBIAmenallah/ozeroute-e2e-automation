@@ -1,34 +1,34 @@
-=== BENCHMARK TEMPS DE RÉPONSE OZEROUTE - 2026-11-13T14:44:37.538Z ===
+=== BENCHMARK TEMPS DE RÉPONSE OZEROUTE - 2026-11-26T10:20:19.583Z ===
 
 Pages testées : 5
-Requêtes réseau tracées : 756
+Requêtes réseau tracées : 687
 
 --- Transferts Accueil (FR) ---
   URL                        : https://www.ozeroute.com/
-  Temps de chargement global : 2775 ms
-  TTFB (Time to First Byte)  : 99 ms
-  DOM Content Loaded         : 1264 ms
+  Temps de chargement global : 4810 ms
+  TTFB (Time to First Byte)  : 171 ms
+  DOM Content Loaded         : 3284 ms
 
 --- Version Anglaise (/en) ---
   URL                        : https://www.ozeroute.com/en
-  Temps de chargement global : 3599 ms
-  TTFB (Time to First Byte)  : 120 ms
-  DOM Content Loaded         : 2064 ms
+  Temps de chargement global : 4687 ms
+  TTFB (Time to First Byte)  : 164 ms
+  DOM Content Loaded         : 3167 ms
 
 --- Mise à Disposition (/mise-a-disposition) ---
   URL                        : https://www.ozeroute.com/mise-a-disposition
-  Temps de chargement global : 2821 ms
-  TTFB (Time to First Byte)  : 77 ms
-  DOM Content Loaded         : 1255 ms
+  Temps de chargement global : 3773 ms
+  TTFB (Time to First Byte)  : 225 ms
+  DOM Content Loaded         : 2255 ms
 
 --- Excursions (/excursions) ---
   URL                        : https://www.ozeroute.com/excursions
-  Temps de chargement global : 3101 ms
-  TTFB (Time to First Byte)  : 194 ms
-  DOM Content Loaded         : 1573 ms
+  Temps de chargement global : 4130 ms
+  TTFB (Time to First Byte)  : 317 ms
+  DOM Content Loaded         : 2609 ms
 
 --- Mon Trajet (mytrip.ozeroute.com) ---
   URL                        : https://mytrip.ozeroute.com/
-  Temps de chargement global : 2824 ms
-  TTFB (Time to First Byte)  : 61 ms
-  DOM Content Loaded         : 1297 ms
+  Temps de chargement global : 7965 ms
+  TTFB (Time to First Byte)  : 131 ms
+  DOM Content Loaded         : 6445 ms

@@ -1,7 +1,7 @@
 {
   "name": "ozeroute-e2e-automation",
-  "version": "2.1.0",
-  "description": "Suite de tests E2E Playwright et audit technique/sécurité pour Ozeroute (Transferts, Excursions, Mise à disposition, Mon Trajet)",
+  "version": "2.2.0",
+  "description": "Suite de tests E2E Playwright et audit technique/sécurité pour Ozeroute (Transferts, Excursions, Mise à disposition, Mon Trajet, Mobile)",
   "main": "runner.js",
   "scripts": {
     "test": "node runner.js --all",
@@ -15,8 +15,11 @@
     "test:mise-a-dispo": "node runner.js --scenario=audit_bug_mise_a_disposition",
     "test:anomalies": "node runner.js --scenario=audit_faille_metier_0km",
     "test:security": "node runner.js --scenario=audit_securite_api_cors",
+    "test:checkout-validation": "node runner.js --scenario=audit_validation_checkout_booking",
+    "test:mobile": "node runner.js --scenario=parcours_mobile_responsive",
     "test:api": "node tests/api.test.js",
     "benchmark": "node benchmark.js",
+    "audit:full": "node tests/api.test.js && node benchmark.js && node runner.js --all",
     "report:open": "powershell -Command \"Start-Process .\\reports\\report.html\""
   },
   "keywords": [

@@ -1,67 +1,62 @@
-# Tests automatisés Ozeroute (Playwright)
+# Tests automatisés Ozeroute (Playwright & API)
 
-Ce projet contient les scripts Playwright pour tester automatiquement le site [Ozeroute](https://www.ozeroute.com) de bout en bout (recherche de trajet, choix du véhicule, popup bagages, formulaire `/booking`, nouvelles pages `Excursions`, `Mise à disposition` et `Mon Trajet`).
+Ce dépôt regroupe les scripts de test développés pour vérifier automatiquement le site [Ozeroute](https://www.ozeroute.com) de bout en bout : recherche de trajet, sélection véhicule, popup bagages, formulaire `/booking`, nouvelles pages `Excursions`, `Mise à disposition` et `Mon Trajet`, version mobile `390x844` et vérifications API/sécurité.
 
-Par défaut, quand on lance les tests sur PC, **le navigateur (Edge ou Chromium) s'ouvre devant vous** (`headless: false`) et on voit le script remplir les champs et cliquer étape par étape.
+En local sur PC, **le navigateur (Edge ou Chromium) s'ouvre devant vous** (`headless: false`, `slowMo: 120 ms`) pour suivre chaque étape en direct sans soumettre de paiement réel sur Stripe.
 
 ---
 
-## Comment lancer les tests
+## Commandes principales
 
 ```bash
 # 1. Installer les dépendances
 npm install
 
-# 2. Lancer tous les tests (ouvre le navigateur devant vous)
+# 2. Tout lancer (API + Benchmark + 12 scénarios Playwright)
+npm run audit:full
+
+# 3. Lancer uniquement les 12 tests Playwright (navigateur visible)
 npm test
 
-# 3. Ou lancer un test précis en direct :
-npm run test:nominal         # Réservation Transfert Privé (Gare de Lyon -> CDG -> /booking)
-npm run test:shuttle         # Réservation Navette Économique (Beauvais -> Disneyland + Terminal 1)
-npm run test:mise-a-dispo    # Test Mise à disposition + bug prix 1€ dans l'URL
-npm run test:excursions      # Test nouvelle page Excursions (/excursions/versailles)
-npm run test:security        # Vérification API (CORS, headers et pub Stripe)
-npm run test:api             # Tests API HTTP (shuttles, privates, 0km, 11H=12H, CORS, headers)
-npm run benchmark            # Mesure des temps de réponse HTTP & pages clés
+# 4. Ou lancer un contrôle précis en direct :
+npm run test:api                  # 17 contrôles HTTP/API rapides (headers, CORS, tarifs, 0 km, dates)
+npm run benchmark                 # Temps de chargement des 5 pages principales
+npm run test:nominal              # Parcours complet Gare de Lyon -> CDG -> /booking
+npm run test:shuttle              # Navette Beauvais -> Disneyland + Terminal 1
+npm run test:mise-a-dispo         # Mise à disposition : URL offer= modifiable + bug 11H=12H
+npm run test:checkout-validation  # Validation à vide /booking (fautes + message anglais)
+npm run test:mobile               # Vérification mobile 390x844 (Accueil -> Offres -> /booking)
+npm run test:excursions           # Page Excursions (/excursions/versailles)
+npm run test:security             # CORS api.ozeroute.com, headers mytrip/partner et Stripe Radar
 
-# 4. Ouvrir le rapport HTML avec les captures d'écran
+# 5. Ouvrir le rapport HTML unifié (fonctionne hors-ligne)
 npm run report:open
 ```
 
 ---
 
-## Ce que fait le script (les 10 tests dans `config/scenarios.json`)
+## Les 12 scénarios E2E (`config/scenarios.json`)
 
-1. **Réservation Transfert Privé (`parcours_nominal_cdg`) :**
-    Tape `Gare de Lyon` et `Charles de Gaulle`, choisit la date et 2 adultes, clique sur `Transfert privé`, valide la popup `"Bagages Transportés"`, arrive sur `/booking` (`62,50 €`), remplit les champs client, choisit `Terminal 2E` et coche les CGV.
-2. **Lien direct Google (`parcours_acces_deeplink`) :**
-    Ouvre directement un lien de recherche `Beauvais -> Disneyland` et vérifie que les voitures s'affichent bien.
-3. **Navette Économique + Terminal 1 (`parcours_navette_beauvais`) :**
-    Choisit une navette partagée (`57,80 €`), sélectionne `Terminal 1` sur la page `/booking` et remplit les infos passager + CGV.
-4. **Version Anglaise (`parcours_multilingue_en`) :**
-    Passe le site en anglais (`/en`) et vérifie que la recherche fonctionne (`Economy Shuttle` / `Private transfer`).
-5. **Nouvelle page Excursions (`parcours_excursion_versailles`) :**
-    Va sur `/excursions/versailles`, clique sur `Réserver cette excursion` et remplit le formulaire de demande (`190 €` estimé, sans soumettre).
-6. **Bug sur Mise à disposition (`audit_bug_mise_a_disposition`) :**
-   - Sur `/booking?q=...&offer=...`, l'objet offre complet (avec les prix) est passé dans l'URL en Base64 (`offer=`) sans signature : si on change `prices["3H"] = 1` dans le Base64 de l'URL, la page `/booking` affiche directement **`Prix total : 1,00 €`** au lieu de `160,00 €`.
-   - En plus, dans la réponse de l'API `/v1/common/privates`, les paliers **11H** et **12H** ont le même prix sur plusieurs véhicules (ex: `587 € = 587 €` sur Berline Eco).
-7. **Bug même adresse départ et arrivée (`audit_faille_metier_0km`) :**
-    Si on met `Aéroport de Paris-Orly` en départ et `Aéroport de Paris-Orly` en arrivée (0 km), le site accepte et propose une voiture à **`31,25 €`**.
-8. **Validation passagers (`audit_validation_typo_ui`) :**
-    Vérifie que le formulaire bloque quand il y a 0 adulte (avec le message `"Faut avoir au moin un adulte"` où il manque un `s`), tout en surveillant les éventuels `404` sur `/v1/common/promo`.
-9. **Tarif groupe + Mon Trajet (`parcours_groupe_et_mytrip`) :**
-    Teste une recherche pour `2 adultes + 1 enfant + 1 bébé` (`96,62 €`), puis teste la vérification d'un numéro de réservation sur `https://mytrip.ozeroute.com`.
-10. **Vérification API & Sécurité (`audit_securite_api_cors`) :**
-   - `api.ozeroute.com` reflète l'en-tête `Origin` arbitraire avec `Access-Control-Allow-Credentials: true`.
-   - Les sous-domaines `mytrip.ozeroute.com` et `partner.ozeroute.com` n'envoient pas les headers de sécurité (`X-Frame-Options`, `CSP`, `HSTS`) qui sont pourtant présents sur `www.ozeroute.com`.
+1. **`parcours_nominal_cdg` :** Gare de Lyon -> CDG, `Transfert privé`, modale `"Bagages Transportés"`, remplissage `/booking` et `Terminal 2E`.
+2. **`parcours_acces_deeplink` :** Ouverture directe par URL `Beauvais -> Disneyland` et contrôle des offres.
+3. **`parcours_navette_beauvais` :** `Navette Économique`, sélection `Terminal 1`, infos passager et CGV sur `/booking`.
+4. **`parcours_multilingue_en` :** Passage en anglais (`/en`) et contrôle réel des libellés anglais sur les résultats.
+5. **`parcours_excursion_versailles` :** Page `/excursions/versailles`, ouverture de la modale de demande et contrôle des champs.
+6. **`audit_bug_mise_a_disposition` :** Contrôle `offer=` non signé dans l'URL (`prices["3H"] = 1` -> `1,00 €` affiché sur `/booking`) + tarifs API identiques `11H=12H`.
+7. **`audit_faille_metier_0km` :** Recherche `Orly -> Orly` (`0 km`) acceptée et tarifée (`31,25 €`).
+8. **`audit_validation_typo_ui` :** Validation à `0` adulte sur l'accueil (`"Faut avoir au moin un adulte"`) + suivi réseau `/v1/common/promo`.
+9. **`parcours_groupe_et_mytrip` :** Recherche groupe (`2 adultes, 1 enfant, 1 bébé`) + contrôle réel de `POST /v1/common/orders/exists` sur `mytrip.ozeroute.com`.
+10. **`audit_securite_api_cors` :** Audit CORS sur `api.ozeroute.com`, headers Nginx sur `mytrip` / `partner` et résilience si `r.stripe.com` est bloqué à `960px`.
+11. **`audit_validation_checkout_booking` :** Clic sur `Payer` à vide sur `/booking` pour détecter les fautes (`"Le champs nom/prénom..."`) et `"Invalid phone number"` resté en anglais.
+12. **`parcours_mobile_responsive` :** Parcours mobile `390x844` (Accueil -> Offres -> `/booking`) avec contrôle de débordement horizontal.
 
 ---
 
-## Organisation des fichiers
+## Structure du projet
 
-- `runner.js` : script principal qui lance les scénarios E2E Playwright.
-- `config/` : configuration navigateur (`ozeroute.config.js`) et scénarios (`scenarios.json`).
-- `pages/` : actions réutilisables par page (`BasePage.js`, `HomePage.js`, `BookingPage.js`, `CheckoutPage.js`).
-- `tests/api.test.js` : vérifications API HTTP (GET pages, CORS, headers, `shuttles`, `privates`, `provision`, `0 km`, `orders/exists`, validation `422`).
-- `benchmark.js` : script de mesure de temps de réponse (`reports/benchmark_summary.json`).
-- `reports/report.html` : rapport HTML visuel généré à la fin avec les captures d'écran (`screenshots/`).
+- `runner.js` : moteur d'exécution Playwright qui pilote les scénarios de `config/scenarios.json`.
+- `config/` : paramètres navigateur (`ozeroute.config.js`) et liste des 12 scénarios (`scenarios.json`).
+- `pages/` : classes Page Object Model (`BasePage.js`, `HomePage.js`, `BookingPage.js`, `CheckoutPage.js`).
+- `tests/api.test.js` : 17 tests API HTTP (disponibilité, routes SEO, CORS, headers, `shuttles`, `privates`, `provision`, `0 km`, date passée, `0` adulte, erreur PHP `422`) qui génère `reports/api_results.json`.
+- `benchmark.js` : mesure des temps de réponse (`reports/benchmark_summary.json` et `reports/rapport_console.txt`).
+- `utils/` : journalisation complète dans `reports/execution.log` (`logger.js`) et génération du rapport HTML autonome unifié `reports/report.html` (`reporter.js`).
