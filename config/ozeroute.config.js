@@ -8,11 +8,10 @@ module.exports = {
 
   browser: {
     // Mode visuel (headed) activé par défaut en local pour voir le test tourner en direct
-    // Passe automatiquement en headless sur GitHub Actions (CI=true) ou si HEADLESS=true
-    headless: process.env.CI === 'true' || process.env.HEADLESS === 'true',
+    // Passe automatiquement en headless sur CI, avec HEADLESS=true ou le flag --headless
+    headless: process.env.CI === 'true' || process.env.HEADLESS === 'true' || process.argv.includes('--headless'),
     channel: process.env.BROWSER_CHANNEL || 'msedge',
-    slowMo: process.env.SLOW_MO ? parseInt(process.env.SLOW_MO, 10) : (process.env.CI === 'true' ? 0 : 120),
-    timeout: 30000
+    slowMo: process.env.SLOW_MO ? parseInt(process.env.SLOW_MO, 10) : (process.env.CI === 'true' ? 0 : 120)
   },
 
   viewports: {
@@ -29,14 +28,10 @@ module.exports = {
   ],
 
   networkRules: {
-    simulateAdblockerOnStripeRadar: false,
-    stripeRadarPattern: '**/*r.stripe.com/*',
-    promoEndpointPattern: '**/v1/common/promo*'
+    stripeRadarPattern: '**/*r.stripe.com/*'
   },
 
   timeouts: {
-    pageLoad: 35000,
-    action: 10000,
-    assertion: 5000
+    pageLoad: 35000
   }
 };

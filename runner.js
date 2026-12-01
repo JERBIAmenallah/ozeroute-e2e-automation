@@ -101,10 +101,6 @@ async function runSuite() {
             : [];
           madPrivateApiResponse = {
             status,
-            vtc: json.vtc,
-            shuttle: json.shuttle,
-            provisionCount: Array.isArray(json.provision) ? json.provision.length : 0,
-            firstVehicle: Array.isArray(json.provision) && json.provision[0]?.vehicle?.name ? json.provision[0].vehicle.name : null,
             equal11h12h
           };
         } catch (e) {}
@@ -188,17 +184,16 @@ async function runSuite() {
           const offersLoaded = await bookingPage.waitForVehicles();
           if (!offersLoaded) throw new Error('Aucune navette trouvée sur Beauvais -> Disneyland');
 
+          await bookingPage.switchTab(scenario.input.vehicleTab || 'shuttle');
           const reachedCheckout = await bookingPage.selectFirstAvailableVehicle();
           if (!reachedCheckout) throw new Error('La sélection de la navette n\'a pas ouvert /booking');
 
           const isCheckout = await checkoutPage.isCheckoutReached();
           if (!isCheckout) throw new Error('Page /booking non atteinte');
-          await checkoutPage.fillPassengerDetails({
-            firstName: 'Amenallah',
-            lastName: 'Jerbi',
-            email: 'amenallah.jerbi@esprit.tn',
-            phone: '+33612345678'
-          });
+          const fillRes = await checkoutPage.fillPassengerDetails(scenario.input.client);
+          if (!fillRes.terminalVerified) {
+            throw new Error('Arrêt Terminal 1 non vérifié sur /booking');
+          }
 
           if (scenario.expected.screenshot) {
             const fullPath = path.join(screenshotsDir, scenario.expected.screenshot);
@@ -344,15 +339,11 @@ async function runSuite() {
             await homePage.showStep('Test : Modification du prix dans l\'URL (offer= en base64) -> 1,00 €');
             await page.goto(currentUrl.toString(), { waitUntil: 'domcontentloaded' });
             await page.waitForTimeout(3000);
+          } else {
+            scenarioLogger.info('Paramètre URL offer= absent sur /booking (test de modification client non applicable)');
           }
 
-          await checkoutPage.fillPassengerDetails({
-            firstName: 'Amenallah',
-            lastName: 'Jerbi',
-            email: 'amenallah.jerbi@esprit.tn',
-            phone: '612345678',
-            company: 'Test QA'
-          });
+          await checkoutPage.fillPassengerDetails(scenario.input.client);
 
           const displayedAfterTamper = await checkoutPage.getDisplayedTotalPrice();
           const tamperConfirmed = /1[,.]00\s*€/.test(displayedAfterTamper || '');
@@ -388,16 +379,20 @@ async function runSuite() {
           await homePage.fillDeparture(scenario.input.departure);
           await homePage.fillDestination(scenario.input.destination);
           await homePage.fillDateAndTime(scenario.input.daysAhead || 4, scenario.input.time || '14:00');
-          await homePage.selectPassengers(1, 0, 0);
+          const pax = scenario.input.passengers || { adults: 1, children: 0, babies: 0 };
+          await homePage.selectPassengers(pax.adults, pax.children, pax.babies);
           await homePage.submitSearch();
 
-          await bookingPage.waitForVehicles();
-          const priceCheck = await bookingPage.inspectDisplayedPricesAndDistance();
-
-          if (priceCheck.has3125 || priceCheck.prices.length > 0) {
-            anomalyDetected = true;
-            anomalyDetails = `Même adresse départ et arrivée (Orly -> Orly, 0 km) acceptée sans erreur et facturée ${priceCheck.prices[0] || '31,25 €'}.`;
-            scenarioLogger.log('BUG P1', anomalyDetails);
+          const offersLoaded = await bookingPage.waitForVehicles();
+          if (offersLoaded) {
+            const priceCheck = await bookingPage.inspectDisplayedPricesAndDistance();
+            if (priceCheck.has3125 || priceCheck.prices.length > 0) {
+              anomalyDetected = true;
+              anomalyDetails = `Même adresse départ et arrivée (Orly -> Orly, 0 km) acceptée sans erreur et facturée ${priceCheck.prices[0] || '31,25 €'}.`;
+              scenarioLogger.log('BUG P1', anomalyDetails);
+            }
+          } else {
+            scenarioLogger.pass('Trajet identique Orly -> Orly (0 km) correctement bloqué (aucune offre générée)');
           }
 
           if (scenario.expected.screenshot) {
@@ -501,15 +496,26 @@ async function runSuite() {
 
           const mytripRes = await fetch(config.myTripUrl);
           const partnerRes = await fetch(config.partnerUrl);
-          const missingHeadersMytrip = !mytripRes.headers.get('x-frame-options') && !mytripRes.headers.get('content-security-policy');
-          const missingHeadersPartner = !partnerRes.headers.get('x-frame-options') && !partnerRes.headers.get('content-security-policy');
+          const getMissingHeaders = (res) => {
+            const missing = [];
+            if (!res.headers.get('x-frame-options')) missing.push('XFO');
+            if (!res.headers.get('content-security-policy')) missing.push('CSP');
+            if (!res.headers.get('strict-transport-security')) missing.push('HSTS');
+            if (!res.headers.get('x-content-type-options')) missing.push('XCTO');
+            return missing;
+          };
+          const missingMytrip = getMissingHeaders(mytripRes);
+          const missingPartner = getMissingHeaders(partnerRes);
 
           const secFindings = [];
           if (allowOrigin === testOrigin && allowCreds === 'true') {
             secFindings.push(`1) CORS permissif sur api.ozeroute.com : reflète Origin="${allowOrigin}" avec Access-Control-Allow-Credentials=true.`);
           }
-          if (missingHeadersMytrip || missingHeadersPartner) {
-            secFindings.push(`2) Headers X-Frame-Options/CSP/HSTS absents sur mytrip.ozeroute.com (${missingHeadersMytrip}) et partner.ozeroute.com (${missingHeadersPartner}).`);
+          if (missingMytrip.length > 0 || missingPartner.length > 0) {
+            const parts = [];
+            if (missingMytrip.length > 0) parts.push(`mytrip.ozeroute.com (${missingMytrip.join(', ')})`);
+            if (missingPartner.length > 0) parts.push(`partner.ozeroute.com/fr (${missingPartner.join(', ')})`);
+            secFindings.push(`2) Headers de sécurité absents sur ${parts.join(' et ')}.`);
           }
           if (secFindings.length > 0) {
             anomalyDetected = true;
@@ -638,7 +644,8 @@ async function runSuite() {
     }
 
     const durationSec = ((Date.now() - start) / 1000).toFixed(2);
-    scenarioLogger.log(status === 'PASS' ? 'PASS' : 'FAIL', `Scénario [${scenario.id}] terminé en ${durationSec}s\n`);
+    scenarioLogger.log(status === 'PASS' ? 'PASS' : 'FAIL', `Scénario [${scenario.id}] terminé en ${durationSec}s`);
+    console.log('');
 
     results.push({
       id: scenario.id,
@@ -648,8 +655,6 @@ async function runSuite() {
       durationSec: parseFloat(durationSec),
       anomalyDetected,
       anomalyDetails,
-      networkAnomaliesCount: networkAnomalies.length,
-      consoleErrorsCount: consoleErrors.length,
       screenshot: screenshots[0] || null,
       screenshots,
       logs: scenarioLogger.getEntries()
@@ -664,7 +669,7 @@ async function runSuite() {
   const anomaliesCount = results.filter(r => r.anomalyDetected).length;
 
   masterLogger.pass(`Suite terminée : ${passedCount}/${results.length} scénarios validés, ${failedCount} échec(s), ${anomaliesCount} anomalie(s) en ${totalDurationSec}s`);
-  const reportPaths = reporter.generateReport(results, totalDurationSec);
+  reporter.generateReport(results, totalDurationSec);
 
   console.log('\n----------------------------------------------------------------------');
   console.log('                     RÉSUMÉ DE L\'EXÉCUTION QA                        ');
@@ -674,8 +679,8 @@ async function runSuite() {
   console.log(`  Échecs               : ${failedCount}`);
   console.log(`  Bugs / Failles       : ${anomaliesCount}`);
   console.log(`  Durée totale         : ${totalDurationSec}s`);
-  console.log(`  Rapport HTML         : ${reportPaths.htmlPath}`);
-  console.log(`  Synthèse JSON        : ${reportPaths.jsonPath}`);
+  console.log('  Rapport HTML         : reports/report.html');
+  console.log('  Synthèse JSON        : reports/summary.json');
   console.log('----------------------------------------------------------------------\n');
 
   if (failedCount > 0) {

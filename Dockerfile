@@ -10,6 +10,7 @@ RUN npx playwright install --with-deps chromium
 COPY . .
 
 ENV HEADLESS=true
+ENV SLOW_MO=0
 ENV BROWSER_CHANNEL=chromium
 ENV NODE_ENV=test
 

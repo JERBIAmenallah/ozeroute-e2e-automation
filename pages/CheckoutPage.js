@@ -84,6 +84,8 @@ class CheckoutPage extends BasePage {
       this.logger.info(`Téléphone saisi : ${await telInput.inputValue()}`);
     }
 
+    let terminalVerified = false;
+    let terminalName = null;
     const terminalInput = this.page.locator('input[placeholder*="Terminal" i]').first();
     if (await terminalInput.count() > 0 && await terminalInput.isVisible()) {
       await terminalInput.click();
@@ -91,20 +93,23 @@ class CheckoutPage extends BasePage {
       const opt = this.page.locator('[role="option"]').filter({ hasText: /Terminal 2E|Terminal 1/i }).first();
       const targetOpt = (await opt.count() > 0) ? opt : this.page.locator('[role="option"]').first();
       if (await targetOpt.count() > 0) {
-        const termName = (await targetOpt.innerText()).trim();
-        await this.showStep(`Sélection terminal : ${termName}`, terminalInput);
+        terminalName = (await targetOpt.innerText()).trim();
+        await this.showStep(`Sélection terminal : ${terminalName}`, terminalInput);
         await targetOpt.click();
         await this.page.waitForTimeout(300);
-        this.logger.info(`Terminal sélectionné : ${termName}`);
+        terminalVerified = true;
+        this.logger.info(`Terminal sélectionné : ${terminalName}`);
       }
     } else {
-      const terminalChip = this.page.locator('span, div, button').filter({ hasText: /^(Terminal 1|Terminal 2E|Terminal 2F)$/ }).first();
-      if (await terminalChip.count() > 0 && await terminalChip.isVisible()) {
-        const termName = (await terminalChip.innerText()).trim();
-        await this.showStep(`Sélection arrêt : ${termName}`, terminalChip);
-        this.logger.info(`Arrêt sélectionné : ${termName}`);
-        await terminalChip.click({ timeout: 3000 }).catch(() => {});
-        await this.page.waitForTimeout(300);
+      const preselectedStop = await this.page.evaluate(() => {
+        const txt = document.body.innerText || '';
+        const match = txt.match(/\b(Terminal 1|Terminal 2E|Terminal 2F)\b/);
+        return match ? match[1] : null;
+      });
+      if (preselectedStop) {
+        terminalName = preselectedStop;
+        terminalVerified = true;
+        this.logger.info(`Arrêt pré-sélectionné vérifié : ${terminalName}`);
       }
     }
 
@@ -121,6 +126,7 @@ class CheckoutPage extends BasePage {
     await this.page.waitForTimeout(500);
     await this.clearOverlays();
     this.logger.pass('Formulaire /booking prêt pour le paiement Stripe');
+    return { terminalVerified, terminalName };
   }
 
   async getDisplayedTotalPrice() {

@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   ozeroute-e2e-runner:
     build:
@@ -8,9 +6,10 @@ services:
     container_name: ozeroute-qa-runner
     environment:
       - HEADLESS=true
+      - SLOW_MO=0
       - BROWSER_CHANNEL=chromium
       - BASE_URL=https://www.ozeroute.com
     volumes:
       - ./reports:/app/reports
       - ./screenshots:/app/screenshots
-    command: ["npm", "test"]
+    command: ["npm", "run", "audit:full"]

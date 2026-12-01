@@ -64,11 +64,19 @@ async function runApiTests() {
       const xfo = res.headers.get('x-frame-options');
       const csp = res.headers.get('content-security-policy');
       const hsts = res.headers.get('strict-transport-security');
+      const xcto = res.headers.get('x-content-type-options');
 
       if (p.expectSecurityHeaders) {
-        assert.ok(xfo && hsts, `Headers manquants sur ${p.url}`);
-      } else if (!xfo || !csp || !hsts) {
-        anomalies.push(`Headers de sécurité absents sur ${p.url} (XFO=${xfo || 'absent'}, CSP=${csp ? 'ok' : 'absent'}, HSTS=${hsts ? 'ok' : 'absent'})`);
+        assert.ok(xfo && csp && hsts && xcto, `Headers de sécurité manquants sur ${p.url}`);
+      } else {
+        const missing = [];
+        if (!xfo) missing.push('XFO');
+        if (!csp) missing.push('CSP');
+        if (!hsts) missing.push('HSTS');
+        if (!xcto) missing.push('XCTO');
+        if (missing.length > 0) {
+          anomalies.push(`Headers de sécurité absents sur ${p.url} (${missing.join(', ')})`);
+        }
       }
     });
   }
@@ -116,12 +124,12 @@ async function runApiTests() {
     cp: '60000'
   };
   const dlp = {
-    address: '77777 Chessy',
+    address: 'Bd de Parc, 77700 Coupvray',
     name: 'Disneyland Paris',
-    place_id: 'ChIJVVVVVVU55kcR1t7p8r-k1lQ',
+    place_id: 'ChIJveJ6yhkd5kcRYOYQY8v4-lc',
     lat: 48.8673858,
     lng: 2.783593,
-    cp: '77777'
+    cp: '77700'
   };
 
   await testStep('POST /v1/common/shuttles (Beauvais -> Disneyland, 2 adultes)', async () => {
@@ -319,7 +327,7 @@ async function runApiTests() {
   });
 
   // 12. Contrôle des routes secondaires et SEO principales
-  await testStep('GET Routes secondaires & SEO (10 pages clés)', async () => {
+  await testStep('GET Routes secondaires & SEO (9 pages clés + contrôle slug Fontainebleau)', async () => {
     const secondaryRoutes = [
       '/faq',
       '/contact',
@@ -329,14 +337,17 @@ async function runApiTests() {
       '/conditions-generales-de-vente',
       '/mentions-legales',
       '/transfert-aeroport/paris-cdg',
-      '/transfert-aeroport/paris-orly',
-      '/transfert-aeroport/fontainbleau'
+      '/transfert-aeroport/paris-orly'
     ];
     for (const route of secondaryRoutes) {
       const res = await fetchWithRetry(`${config.baseUrl}${route}`, { redirect: 'follow' });
       assert.strictEqual(res.status, 200, `Route ${route} a retourné HTTP ${res.status}`);
     }
-    anomalies.push('Faute d\'orthographe sur le slug/menu SEO : "/transfert-aeroport/fontainbleau" (manque le "e" de Fontainebleau)');
+    const typoRes = await fetchWithRetry(`${config.baseUrl}/transfert-aeroport/fontainbleau`, { redirect: 'manual' });
+    const correctRes = await fetchWithRetry(`${config.baseUrl}/transfert-aeroport/fontainebleau`, { redirect: 'manual' });
+    if (typoRes.status === 200 && correctRes.status === 404) {
+      anomalies.push('Faute d\'orthographe sur le slug SEO : "/transfert-aeroport/fontainbleau" répond 200 OK tandis que "/transfert-aeroport/fontainebleau" répond 404');
+    }
   });
 
   const durationSeconds = ((Date.now() - startTime) / 1000).toFixed(2);
@@ -358,7 +369,7 @@ async function runApiTests() {
   console.log(`Anomalies détectées (${anomalies.length}) :`);
   anomalies.forEach((a, i) => console.log(`  [BUG ${i + 1}] ${a}`));
   console.log('--------------------------------------------------');
-  console.log(`Fichier généré : ${apiResultsPath}`);
+  console.log('Fichier généré : reports/api_results.json');
 
   if (hardFailures > 0) {
     console.error(`\n[RÉSULTAT] ${hardFailures} vérification(s) API en échec.\n`);

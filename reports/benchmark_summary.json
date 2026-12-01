@@ -2,51 +2,51 @@
   {
     "target": "Transferts Accueil (FR)",
     "url": "https://www.ozeroute.com/",
-    "totalLoadTimeMs": 4810,
-    "dnsLookup": 5,
-    "tcpConnect": 123,
-    "ttfb": 171,
-    "domInteractive": 435,
-    "domContentLoaded": 3284
+    "totalLoadTimeMs": 5144,
+    "dnsLookup": 384,
+    "tcpConnect": 551,
+    "ttfb": 312,
+    "domInteractive": 1762,
+    "domContentLoaded": 4462
   },
   {
     "target": "Version Anglaise (/en)",
     "url": "https://www.ozeroute.com/en",
-    "totalLoadTimeMs": 4687,
+    "totalLoadTimeMs": 7478,
     "dnsLookup": 0,
     "tcpConnect": 0,
-    "ttfb": 164,
-    "domInteractive": 1004,
-    "domContentLoaded": 3167
+    "ttfb": 176,
+    "domInteractive": 593,
+    "domContentLoaded": 5908
   },
   {
     "target": "Mise à Disposition (/mise-a-disposition)",
     "url": "https://www.ozeroute.com/mise-a-disposition",
-    "totalLoadTimeMs": 3773,
+    "totalLoadTimeMs": 7250,
     "dnsLookup": 0,
     "tcpConnect": 0,
-    "ttfb": 225,
-    "domInteractive": 634,
-    "domContentLoaded": 2255
+    "ttfb": 580,
+    "domInteractive": 2957,
+    "domContentLoaded": 7186
   },
   {
     "target": "Excursions (/excursions)",
     "url": "https://www.ozeroute.com/excursions",
-    "totalLoadTimeMs": 4130,
+    "totalLoadTimeMs": 8001,
     "dnsLookup": 0,
     "tcpConnect": 0,
-    "ttfb": 317,
-    "domInteractive": 1449,
-    "domContentLoaded": 2609
+    "ttfb": 295,
+    "domInteractive": 1669,
+    "domContentLoaded": 7976
   },
   {
     "target": "Mon Trajet (mytrip.ozeroute.com)",
     "url": "https://mytrip.ozeroute.com/",
-    "totalLoadTimeMs": 7965,
-    "dnsLookup": 7,
-    "tcpConnect": 366,
-    "ttfb": 131,
-    "domInteractive": 577,
-    "domContentLoaded": 6445
+    "totalLoadTimeMs": 7981,
+    "dnsLookup": 47,
+    "tcpConnect": 192,
+    "ttfb": 123,
+    "domInteractive": 440,
+    "domContentLoaded": 7954
   }
 ]

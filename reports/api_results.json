@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-11-26T10:26:45.078Z",
-  "durationSeconds": "21.87",
+  "timestamp": "2026-12-01T15:48:16.816Z",
+  "durationSeconds": "18.13",
   "totalChecks": 17,
   "passed": 17,
   "failed": 0,
@@ -70,18 +70,18 @@
       "status": "PASS"
     },
     {
-      "name": "GET Routes secondaires & SEO (10 pages clés)",
+      "name": "GET Routes secondaires & SEO (9 pages clés + contrôle slug Fontainebleau)",
       "status": "PASS"
     }
   ],
   "anomalies": [
-    "Headers de sécurité absents sur https://mytrip.ozeroute.com (XFO=absent, CSP=absent, HSTS=absent)",
-    "Headers de sécurité absents sur https://partner.ozeroute.com/fr (XFO=absent, CSP=absent, HSTS=absent)",
+    "Headers de sécurité absents sur https://mytrip.ozeroute.com (XFO, CSP, HSTS, XCTO)",
+    "Headers de sécurité absents sur https://partner.ozeroute.com/fr (XFO, CSP, HSTS, XCTO)",
     "CORS permissif sur api.ozeroute.com : Origin arbitraire reflété avec Allow-Credentials=true",
     "Tarif Mise à disposition identique 11H=12H sur 5 véhicule(s) : Berline Eco (3) (587€=587€), Luxury (3) (733€=733€), Van Eco (7) (733€=733€), Van Luxury (7) (1027€=1027€), Van Eco Plus (8) (807€=807€)",
     "Trajet Orly -> Orly (0 km) accepté en 200 OK avec tarif 31.25 €",
     "Message d'erreur interne exposé sur 422 : {\"message\":\"Undefined array key \\\"from\\\"\"}",
     "Date passée (2020-01-01 10:00) acceptée en 200 OK et ramenée silencieusement à la date du jour",
-    "Faute d'orthographe sur le slug/menu SEO : \"/transfert-aeroport/fontainbleau\" (manque le \"e\" de Fontainebleau)"
+    "Faute d'orthographe sur le slug SEO : \"/transfert-aeroport/fontainbleau\" répond 200 OK tandis que \"/transfert-aeroport/fontainebleau\" répond 404"
   ]
 }

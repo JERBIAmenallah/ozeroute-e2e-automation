@@ -10,105 +10,37 @@ class BookingPage extends BasePage {
 
   buildDeepLinkUrl(preset = 'bva_disneyland', daysAhead = 4, adults = 2) {
     const dateStr = this.getFutureDate(daysAhead);
-    let queryObj;
-
-    if (preset === 'orly_orly') {
-      queryObj = {
-        from: {
-          id: "ChIJHTtq-rF15kcRIoTbQ9feeJ0",
-          name: "Paris-Orly Airport",
-          location: { lat: 48.7272255, lng: 2.3623199 },
-          address: "94390 Orly",
-          postalCode: "",
-          countryCode: "FR",
-          countryName: "France",
-          city: "Orly"
-        },
-        to: {
-          id: "ChIJHTtq-rF15kcRIoTbQ9feeJ0",
-          name: "Paris-Orly Airport",
-          location: { lat: 48.7272255, lng: 2.3623199 },
-          address: "94390 Orly",
-          postalCode: "",
-          countryCode: "FR",
-          countryName: "France",
-          city: "Orly"
-        },
-        direction: "FROM",
-        directionType: "one_way",
-        place: null,
-        extension: null,
-        passengers: { adult: adults, infant: 0, baby: 0 },
-        dateOfGo: dateStr,
-        timeOfGo: "14:00",
-        provision: false,
-        provisionDuration: ""
-      };
-    } else if (preset === 'paris_cdg') {
-      queryObj = {
-        from: {
-          id: "ChIJS78AIBty5kcRZLsIMcKhPAA",
-          name: "Gare de Lyon",
-          location: { lat: 48.8443038, lng: 2.3743773 },
-          address: "Pl. Louis-Armand, 75012 Paris",
-          postalCode: "75012",
-          countryCode: "FR",
-          countryName: "France",
-          city: "Paris"
-        },
-        to: {
-          id: "ChIJW89MjgM-5kcRLKZbL5jgKwQ",
-          name: "Paris Charles de Gaulle Airport",
-          location: { lat: 49.0078597, lng: 2.5507715 },
-          address: "95700 Roissy-en-France",
-          postalCode: "95700",
-          countryCode: "FR",
-          countryName: "France",
-          city: "Roissy-en-France"
-        },
-        direction: "FROM",
-        directionType: "one_way",
-        place: null,
-        extension: null,
-        passengers: { adult: adults, infant: 0, baby: 0 },
-        dateOfGo: dateStr,
-        timeOfGo: "14:00",
-        provision: false,
-        provisionDuration: ""
-      };
-    } else {
-      queryObj = {
-        from: {
-          id: "ChIJLTyNDYxv5kcRbtc9TZBbD_o",
-          name: "Paris Beauvais Airport",
-          location: { lat: 49.4544677, lng: 2.1115111 },
-          address: "Rte de l'Aéroport, 60000 Tillé",
-          postalCode: "60000",
-          countryCode: "FR",
-          countryName: "France",
-          city: "Tillé"
-        },
-        to: {
-          id: "ChIJveJ6yhkd5kcRYOYQY8v4-lc",
-          name: "Disneyland Paris",
-          location: { lat: 48.8673858, lng: 2.783593 },
-          address: "Bd de Parc, 77700 Coupvray",
-          postalCode: "77700",
-          countryCode: "FR",
-          countryName: "France",
-          city: "Coupvray"
-        },
-        direction: "FROM",
-        directionType: "one_way",
-        place: null,
-        extension: null,
-        passengers: { adult: adults, infant: 0, baby: 0 },
-        dateOfGo: dateStr,
-        timeOfGo: "12:00",
-        provision: false,
-        provisionDuration: ""
-      };
-    }
+    const queryObj = {
+      from: {
+        id: 'ChIJLTyNDYxv5kcRbtc9TZBbD_o',
+        name: 'Paris Beauvais Airport',
+        location: { lat: 49.4544677, lng: 2.1115111 },
+        address: "Rte de l'Aéroport, 60000 Tillé",
+        postalCode: '60000',
+        countryCode: 'FR',
+        countryName: 'France',
+        city: 'Tillé'
+      },
+      to: {
+        id: 'ChIJveJ6yhkd5kcRYOYQY8v4-lc',
+        name: 'Disneyland Paris',
+        location: { lat: 48.8673858, lng: 2.783593 },
+        address: 'Bd de Parc, 77700 Coupvray',
+        postalCode: '77700',
+        countryCode: 'FR',
+        countryName: 'France',
+        city: 'Coupvray'
+      },
+      direction: 'FROM',
+      directionType: 'one_way',
+      place: null,
+      extension: null,
+      passengers: { adult: adults, infant: 0, baby: 0 },
+      dateOfGo: dateStr,
+      timeOfGo: '12:00',
+      provision: false,
+      provisionDuration: ''
+    };
 
     const qBase64 = Buffer.from(JSON.stringify(queryObj)).toString('base64');
     return `${config.baseUrl}/mobilite-aeroport/reservation?q=${encodeURIComponent(qBase64)}`;
@@ -230,12 +162,9 @@ class BookingPage extends BasePage {
       const bodyText = document.body.innerText || '';
       const prices = bodyText.match(/\d+[,.]\d+\s*€/g) || [];
       const has3125 = bodyText.includes('31,25') || bodyText.includes('31.25');
-      const hasBerline = /Berline Eco/i.test(bodyText);
       return {
         prices: [...new Set(prices)],
-        has3125,
-        hasBerline,
-        excerpt: bodyText.replace(/\n+/g, ' | ').substring(0, 500)
+        has3125
       };
     });
   }

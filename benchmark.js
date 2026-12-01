@@ -36,11 +36,11 @@ async function runBenchmark() {
   });
 
   const targetUrls = [
-    { name: 'Transferts Accueil (FR)', url: 'https://www.ozeroute.com/' },
-    { name: 'Version Anglaise (/en)', url: 'https://www.ozeroute.com/en' },
-    { name: 'Mise à Disposition (/mise-a-disposition)', url: 'https://www.ozeroute.com/mise-a-disposition' },
-    { name: 'Excursions (/excursions)', url: 'https://www.ozeroute.com/excursions' },
-    { name: 'Mon Trajet (mytrip.ozeroute.com)', url: 'https://mytrip.ozeroute.com/' }
+    { name: 'Transferts Accueil (FR)', url: `${config.baseUrl}/` },
+    { name: 'Version Anglaise (/en)', url: `${config.baseUrl}/en` },
+    { name: 'Mise à Disposition (/mise-a-disposition)', url: `${config.baseUrl}/mise-a-disposition` },
+    { name: 'Excursions (/excursions)', url: `${config.baseUrl}/excursions` },
+    { name: 'Mon Trajet (mytrip.ozeroute.com)', url: `${config.myTripUrl}/` }
   ];
 
   const benchmarkMetrics = [];
@@ -49,8 +49,11 @@ async function runBenchmark() {
     console.log(`[MESURE] ${target.name} (${target.url})`);
     const startTime = Date.now();
 
-    await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 35000 });
-    await page.waitForTimeout(1500);
+    try {
+      await page.goto(target.url, { waitUntil: 'load', timeout: 35000 });
+    } catch (e) {
+      await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 35000 });
+    }
     const loadTime = Date.now() - startTime;
 
     const perfTiming = await page.evaluate(() => {
@@ -99,7 +102,7 @@ async function runBenchmark() {
   fs.writeFileSync(consoleLogPath, consoleLogLines.join('\n'), 'utf8');
 
   console.table(benchmarkMetrics);
-  console.log(`Fichier généré : ${consoleLogPath}\n`);
+  console.log('Fichier généré : reports/rapport_console.txt\n');
 }
 
 if (require.main === module) {

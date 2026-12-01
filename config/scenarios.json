@@ -44,7 +44,7 @@
   },
   {
     "id": "parcours_navette_beauvais",
-    "title": "Test 3 : Réservation Navette Économique + choix Terminal 1",
+    "title": "Test 3 : Réservation Navette Économique + vérification arrêt Terminal 1",
     "category": "Parcours client",
     "type": "shuttle_checkout_flow",
     "enabled": true,
@@ -56,7 +56,13 @@
       "daysAhead": 4,
       "time": "12:00",
       "passengers": { "adults": 2, "children": 0, "babies": 0 },
-      "vehicleTab": "shuttle"
+      "vehicleTab": "shuttle",
+      "client": {
+        "firstName": "Amenallah",
+        "lastName": "Jerbi",
+        "email": "amenallah.jerbi@esprit.tn",
+        "phone": "+33612345678"
+      }
     },
     "expected": {
       "screenshot": "parcours_navette_beauvais.png"
@@ -116,7 +122,13 @@
       "destination": "Tour Eiffel",
       "daysAhead": 5,
       "time": "14:00",
-      "passengers": { "adults": 1, "children": 0, "babies": 0 }
+      "passengers": { "adults": 1, "children": 0, "babies": 0 },
+      "client": {
+        "firstName": "Amenallah",
+        "lastName": "Jerbi",
+        "email": "amenallah.jerbi@esprit.tn",
+        "phone": "+33612345678"
+      }
     },
     "expected": {
       "anomalyId": "BUG-MAD-01",

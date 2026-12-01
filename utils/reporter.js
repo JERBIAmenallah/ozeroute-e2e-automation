@@ -51,10 +51,6 @@ class Reporter {
     return { jsonPath, htmlPath, summary };
   }
 
-  generateReports(testResults, totalDurationMs) {
-    return this.generateReport(testResults, (totalDurationMs / 1000).toFixed(2));
-  }
-
   buildHtmlReport(summary, apiResults = null, benchmarkData = null) {
     const scenarioCards = summary.scenarios.map(s => {
       const badgeClass = s.status === 'PASS' ? 'badge-pass' : 'badge-fail';
@@ -125,7 +121,7 @@ class Reporter {
             <tbody>
               ${(apiResults.checks || []).map(c => `
                 <tr>
-                  <td>${escapeHtml(c.name)}</td>
+                  <td>${escapeHtml(c.name)}${c.error ? ` <span style="color:var(--red);">(${escapeHtml(c.error)})</span>` : ''}</td>
                   <td><span class="badge ${c.status === 'PASS' ? 'badge-pass' : 'badge-fail'}">${escapeHtml(c.status)}</span></td>
                 </tr>
               `).join('')}
@@ -261,6 +257,7 @@ class Reporter {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
+      min-width: 0;
     }
     .panel { margin-bottom: 22px; }
     .card-head, .panel-head {
@@ -273,7 +270,7 @@ class Reporter {
       margin-bottom: 12px;
     }
     .cat { font-size: 11px; font-family: ui-monospace, Consolas, monospace; color: var(--accent); text-transform: uppercase; font-weight: 700; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; shrink: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
     .badge {
       display: inline-block;
       padding: 3px 10px;
@@ -304,7 +301,7 @@ class Reporter {
       font-family: ui-monospace, Consolas, monospace;
       font-size: 11.5px;
     }
-    .log-line { padding: 2px 0; color: #cbd5e1; }
+    .log-line { padding: 2px 0; color: #cbd5e1; overflow-wrap: anywhere; word-break: break-word; }
     .log-cat { color: var(--accent); font-weight: 700; }
     .log-detail { color: var(--muted); }
     .log-empty { color: var(--muted); }

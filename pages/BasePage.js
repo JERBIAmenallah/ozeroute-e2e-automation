@@ -1,5 +1,6 @@
 // Classe de base pour les pages Ozeroute (navigation, cookies, mode visuel et captures)
 
+const path = require('path');
 const config = require('../config/ozeroute.config');
 
 class BasePage {
@@ -111,7 +112,8 @@ class BasePage {
       const b = document.getElementById('qa-live-step-banner');
       if (b) b.style.display = 'block';
     }).catch(() => {});
-    this.logger.capture(`Capture enregistrée`, filePath);
+    const relPath = path.relative(path.join(__dirname, '..'), filePath).replace(/\\/g, '/');
+    this.logger.capture(`Capture enregistrée`, relPath);
   }
 
   async checkHorizontalOverflow() {

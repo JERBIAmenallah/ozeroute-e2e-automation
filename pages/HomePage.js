@@ -165,8 +165,9 @@ class HomePage extends BasePage {
 
   async checkRequiredFieldErrors() {
     const errors = await this.page.evaluate(() => {
-      const candidates = Array.from(document.querySelectorAll('.MuiFormHelperText-root, .Mui-error, p, span'));
+      const candidates = Array.from(document.querySelectorAll('.MuiFormHelperText-root, .Mui-error, [role="alert"]:not(#__next-route-announcer__)'));
       return candidates
+        .filter(el => el.offsetParent !== null || el.getBoundingClientRect().height > 0)
         .map(el => (el.innerText || '').trim())
         .filter(txt => txt.length > 3 && txt.length < 120 && /adulte|adult|obligatoire|requis|required|départ|destination/i.test(txt));
     });
