@@ -1,5 +1,7 @@
 # Tests automatisés Ozeroute (Playwright & API)
 
+> **English Overview:** Open-source Playwright E2E, HTTP/API, security, and performance benchmark test suite for the [Ozeroute](https://www.ozeroute.com) web platform (Page Object Model architecture, 12 automated E2E scenarios, 17 API/security checks, Docker & GitHub Actions CI). Licensed under the [MIT License](./LICENSE).
+
 Ce dépôt regroupe les scripts de test développés pour vérifier automatiquement le site [Ozeroute](https://www.ozeroute.com) de bout en bout : recherche de trajet, sélection véhicule, popup bagages, formulaire `/booking`, pages `Excursions`, `Mise à disposition` et `Mon Trajet`, version mobile `390x844` et vérifications API/sécurité.
 
 En local sur PC, **le navigateur (Edge ou Chromium) s'ouvre devant vous** (`headless: false`, `slowMo: 120 ms`) pour suivre chaque étape en direct sans soumettre de paiement réel sur Stripe.
@@ -66,3 +68,10 @@ npm run report:open
 - `tests/api.test.js` : 17 tests API HTTP (disponibilité, routes SEO, CORS, 4 headers, `shuttles`, `privates`, `provision`, `0 km`, date passée, `0` adulte, erreur PHP `422`) qui génère `reports/api_results.json`.
 - `benchmark.js` : mesure des temps de chargement réels (`reports/benchmark_summary.json` et `reports/rapport_console.txt`).
 - `utils/` : journalisation complète dans `reports/execution.log` (`logger.js`) et génération du rapport HTML autonome unifié `reports/report.html` (`reporter.js`).
+
+---
+
+## Licence / License
+
+Ce projet est distribué sous licence **MIT** — voir le fichier [LICENSE](./LICENSE).
+This project is open-source and licensed under the [MIT License](./LICENSE).
