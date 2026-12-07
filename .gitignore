@@ -24,6 +24,9 @@ scratch/
 
 # Execution log (keeping HTML, JSON and telemetry reports)
 reports/execution.log
+reports/scenario_execution.log
+reports/scenario_report.html
+reports/scenario_summary.json
 !reports/rapport_console.txt
 
 # OS & IDE metadata

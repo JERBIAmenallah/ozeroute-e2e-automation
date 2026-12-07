@@ -2,51 +2,56 @@
   {
     "target": "Transferts Accueil (FR)",
     "url": "https://www.ozeroute.com/",
-    "totalLoadTimeMs": 5144,
-    "dnsLookup": 384,
-    "tcpConnect": 551,
-    "ttfb": 312,
-    "domInteractive": 1762,
-    "domContentLoaded": 4462
+    "measuredAt": "2026-12-07T16:05:29.507Z",
+    "totalLoadTimeMs": 4550,
+    "dnsLookup": 68,
+    "tcpConnect": 120,
+    "ttfb": 81,
+    "domInteractive": 428,
+    "domContentLoaded": 4000
   },
   {
     "target": "Version Anglaise (/en)",
     "url": "https://www.ozeroute.com/en",
-    "totalLoadTimeMs": 7478,
+    "measuredAt": "2026-12-07T16:05:32.410Z",
+    "totalLoadTimeMs": 2423,
     "dnsLookup": 0,
     "tcpConnect": 0,
-    "ttfb": 176,
-    "domInteractive": 593,
-    "domContentLoaded": 5908
+    "ttfb": 122,
+    "domInteractive": 669,
+    "domContentLoaded": 2173
   },
   {
     "target": "Mise à Disposition (/mise-a-disposition)",
     "url": "https://www.ozeroute.com/mise-a-disposition",
-    "totalLoadTimeMs": 7250,
+    "measuredAt": "2026-12-07T16:05:34.295Z",
+    "totalLoadTimeMs": 1820,
     "dnsLookup": 0,
     "tcpConnect": 0,
-    "ttfb": 580,
-    "domInteractive": 2957,
-    "domContentLoaded": 7186
+    "ttfb": 163,
+    "domInteractive": 672,
+    "domContentLoaded": 1779
   },
   {
     "target": "Excursions (/excursions)",
     "url": "https://www.ozeroute.com/excursions",
-    "totalLoadTimeMs": 8001,
+    "measuredAt": "2026-12-07T16:05:35.321Z",
+    "totalLoadTimeMs": 947,
     "dnsLookup": 0,
     "tcpConnect": 0,
-    "ttfb": 295,
-    "domInteractive": 1669,
-    "domContentLoaded": 7976
+    "ttfb": 98,
+    "domInteractive": 173,
+    "domContentLoaded": 924
   },
   {
     "target": "Mon Trajet (mytrip.ozeroute.com)",
     "url": "https://mytrip.ozeroute.com/",
-    "totalLoadTimeMs": 7981,
-    "dnsLookup": 47,
-    "tcpConnect": 192,
-    "ttfb": 123,
-    "domInteractive": 440,
-    "domContentLoaded": 7954
+    "measuredAt": "2026-12-07T16:05:50.751Z",
+    "totalLoadTimeMs": 15384,
+    "dnsLookup": 52,
+    "tcpConnect": 270,
+    "ttfb": 44,
+    "domInteractive": 455,
+    "domContentLoaded": 15356
   }
 ]

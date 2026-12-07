@@ -71,6 +71,7 @@ async function runBenchmark() {
     benchmarkMetrics.push({
       target: target.name,
       url: target.url,
+      measuredAt: new Date().toISOString(),
       totalLoadTimeMs: loadTime,
       ...perfTiming
     });
@@ -102,6 +103,7 @@ async function runBenchmark() {
   fs.writeFileSync(consoleLogPath, consoleLogLines.join('\n'), 'utf8');
 
   console.table(benchmarkMetrics);
+  console.log('Fichier généré : reports/benchmark_summary.json');
   console.log('Fichier généré : reports/rapport_console.txt\n');
 }
 

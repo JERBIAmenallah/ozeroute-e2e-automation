@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-01T15:57:26.554Z",
-  "durationSeconds": "220.93",
+  "timestamp": "2026-12-07T16:10:26.008Z",
+  "durationSeconds": "268.96",
   "total": 12,
   "passed": 12,
   "failed": 0,
@@ -11,7 +11,7 @@
       "title": "Test 1 : Réservation Transfert Privé (Gare de Lyon -> Paris CDG)",
       "category": "Parcours client",
       "status": "PASS",
-      "durationSec": 31.16,
+      "durationSec": 38.77,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/parcours_nominal.png",
@@ -20,179 +20,186 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:53:45.999Z",
+          "timestamp": "2026-12-07T16:05:57.694Z",
           "category": "INFO",
           "message": "Lancement [parcours_nominal_cdg] : Test 1 : Réservation Transfert Privé (Gare de Lyon -> Paris CDG)",
           "details": "",
-          "raw": "[2026-12-01T15:53:45.999Z] [INFO]         Lancement [parcours_nominal_cdg] : Test 1 : Réservation Transfert Privé (Gare de Lyon -> Paris CDG)"
+          "raw": "[2026-12-07T16:05:57.694Z] [INFO]         Lancement [parcours_nominal_cdg] : Test 1 : Réservation Transfert Privé (Gare de Lyon -> Paris CDG)"
         },
         {
-          "timestamp": "2026-12-01T15:53:46.234Z",
+          "timestamp": "2026-12-07T16:05:59.107Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:53:46.234Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:05:59.107Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:53:50.483Z",
+          "timestamp": "2026-12-07T16:06:05.178Z",
           "category": "INFO",
           "message": "Saisie départ : \"Gare de Lyon, Paris\"",
           "details": "",
-          "raw": "[2026-12-01T15:53:50.483Z] [INFO]         Saisie départ : \"Gare de Lyon, Paris\""
+          "raw": "[2026-12-07T16:06:05.178Z] [INFO]         Saisie départ : \"Gare de Lyon, Paris\""
         },
         {
-          "timestamp": "2026-12-01T15:53:52.896Z",
+          "timestamp": "2026-12-07T16:06:07.755Z",
           "category": "INFO",
           "message": "Départ sélectionné : Gare de Lyon - Place Louis Armand, Paris",
           "details": "",
-          "raw": "[2026-12-01T15:53:52.896Z] [INFO]         Départ sélectionné : Gare de Lyon - Place Louis Armand, Paris"
+          "raw": "[2026-12-07T16:06:07.755Z] [INFO]         Départ sélectionné : Gare de Lyon - Place Louis Armand, Paris"
         },
         {
-          "timestamp": "2026-12-01T15:53:53.530Z",
+          "timestamp": "2026-12-07T16:06:08.368Z",
           "category": "INFO",
           "message": "Saisie destination : \"Charles de Gaulle\"",
           "details": "",
-          "raw": "[2026-12-01T15:53:53.530Z] [INFO]         Saisie destination : \"Charles de Gaulle\""
+          "raw": "[2026-12-07T16:06:08.368Z] [INFO]         Saisie destination : \"Charles de Gaulle\""
         },
         {
-          "timestamp": "2026-12-01T15:53:56.025Z",
+          "timestamp": "2026-12-07T16:06:10.823Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Paris Charles de Gaulle Airport (CDG) - Roissy-en-France",
           "details": "",
-          "raw": "[2026-12-01T15:53:56.025Z] [INFO]         Destination sélectionnée : Paris Charles de Gaulle Airport (CDG) - Roissy-en-France"
+          "raw": "[2026-12-07T16:06:10.823Z] [INFO]         Destination sélectionnée : Paris Charles de Gaulle Airport (CDG) - Roissy-en-France"
         },
         {
-          "timestamp": "2026-12-01T15:53:56.756Z",
+          "timestamp": "2026-12-07T16:06:11.549Z",
           "category": "INFO",
-          "message": "Date : 05/12/2026 | Heure : 14:00",
+          "message": "Date : 11/12/2026 | Heure : 14:00",
           "details": "",
-          "raw": "[2026-12-01T15:53:56.756Z] [INFO]         Date : 05/12/2026 | Heure : 14:00"
+          "raw": "[2026-12-07T16:06:11.549Z] [INFO]         Date : 11/12/2026 | Heure : 14:00"
         },
         {
-          "timestamp": "2026-12-01T15:53:57.724Z",
+          "timestamp": "2026-12-07T16:06:12.669Z",
           "category": "INFO",
           "message": "Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)",
           "details": "",
-          "raw": "[2026-12-01T15:53:57.724Z] [INFO]         Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
+          "raw": "[2026-12-07T16:06:12.669Z] [INFO]         Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
         },
         {
-          "timestamp": "2026-12-01T15:54:00.012Z",
+          "timestamp": "2026-12-07T16:06:15.232Z",
+          "category": "RÉSEAU / 404",
+          "message": "Appel API en 404 détecté",
+          "details": "https://api.ozeroute.com/v1/common/promo",
+          "raw": "[2026-12-07T16:06:15.232Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+        },
+        {
+          "timestamp": "2026-12-07T16:06:15.942Z",
+          "category": "RÉSEAU / 404",
+          "message": "Appel API en 404 détecté",
+          "details": "https://api.ozeroute.com/v1/common/promo",
+          "raw": "[2026-12-07T16:06:15.942Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+        },
+        {
+          "timestamp": "2026-12-07T16:06:16.514Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:54:00.012Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:06:16.514Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:54:00.153Z",
-          "category": "RÉSEAU / 404",
-          "message": "Appel API en 404 détecté",
-          "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:54:00.153Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
-        },
-        {
-          "timestamp": "2026-12-01T15:54:02.244Z",
+          "timestamp": "2026-12-07T16:06:19.209Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:54:02.244Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:06:19.209Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:54:02.715Z",
+          "timestamp": "2026-12-07T16:06:20.104Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:54:02.715Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:06:20.104Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:54:03.658Z",
+          "timestamp": "2026-12-07T16:06:22.119Z",
           "category": "PASS",
-          "message": "5 offre(s) affichée(s) — Best price | Navette Economique | 33,80 € | Best comfort | Transfert privé | Searching...",
+          "message": "4 offre(s) affichée(s) — Best price | Navette Economique | 33,80 € | Best comfort | Transfert privé | A partir de | 62,50 €",
           "details": "",
-          "raw": "[2026-12-01T15:54:03.658Z] [PASS]         5 offre(s) affichée(s) — Best price | Navette Economique | 33,80 € | Best comfort | Transfert privé | Searching..."
+          "raw": "[2026-12-07T16:06:22.119Z] [PASS]         4 offre(s) affichée(s) — Best price | Navette Economique | 33,80 € | Best comfort | Transfert privé | A partir de | 62,50 €"
         },
         {
-          "timestamp": "2026-12-01T15:54:03.702Z",
+          "timestamp": "2026-12-07T16:06:22.419Z",
           "category": "INFO",
           "message": "Sélection onglet : Transfert privé",
           "details": "",
-          "raw": "[2026-12-01T15:54:03.702Z] [INFO]         Sélection onglet : Transfert privé"
+          "raw": "[2026-12-07T16:06:22.419Z] [INFO]         Sélection onglet : Transfert privé"
         },
         {
-          "timestamp": "2026-12-01T15:54:05.350Z",
+          "timestamp": "2026-12-07T16:06:24.682Z",
           "category": "INFO",
           "message": "Clic sur le bouton \"Choisir\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:05.350Z] [INFO]         Clic sur le bouton \"Choisir\""
+          "raw": "[2026-12-07T16:06:24.682Z] [INFO]         Clic sur le bouton \"Choisir\""
         },
         {
-          "timestamp": "2026-12-01T15:54:06.901Z",
+          "timestamp": "2026-12-07T16:06:26.964Z",
           "category": "INFO",
           "message": "Validation de la modale \"Bagages Transportés\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:06.901Z] [INFO]         Validation de la modale \"Bagages Transportés\""
+          "raw": "[2026-12-07T16:06:26.964Z] [INFO]         Validation de la modale \"Bagages Transportés\""
         },
         {
-          "timestamp": "2026-12-01T15:54:09.788Z",
+          "timestamp": "2026-12-07T16:06:30.189Z",
           "category": "PASS",
           "message": "Arrivée sur la page Checkout (/booking)",
           "details": "",
-          "raw": "[2026-12-01T15:54:09.788Z] [PASS]         Arrivée sur la page Checkout (/booking)"
+          "raw": "[2026-12-07T16:06:30.189Z] [PASS]         Arrivée sur la page Checkout (/booking)"
         },
         {
-          "timestamp": "2026-12-01T15:54:09.809Z",
+          "timestamp": "2026-12-07T16:06:30.282Z",
           "category": "PASS",
           "message": "Page /booking chargée — Prix total : 62,50 €",
           "details": "",
-          "raw": "[2026-12-01T15:54:09.809Z] [PASS]         Page /booking chargée — Prix total : 62,50 €"
+          "raw": "[2026-12-07T16:06:30.282Z] [PASS]         Page /booking chargée — Prix total : 62,50 €"
         },
         {
-          "timestamp": "2026-12-01T15:54:09.815Z",
+          "timestamp": "2026-12-07T16:06:30.344Z",
           "category": "INFO",
           "message": "Remplissage coordonnées passager : Amenallah Jerbi",
           "details": "",
-          "raw": "[2026-12-01T15:54:09.815Z] [INFO]         Remplissage coordonnées passager : Amenallah Jerbi"
+          "raw": "[2026-12-07T16:06:30.344Z] [INFO]         Remplissage coordonnées passager : Amenallah Jerbi"
         },
         {
-          "timestamp": "2026-12-01T15:54:12.796Z",
+          "timestamp": "2026-12-07T16:06:33.826Z",
           "category": "INFO",
           "message": "Téléphone saisi : +33 6 12 34 56 78",
           "details": "",
-          "raw": "[2026-12-01T15:54:12.796Z] [INFO]         Téléphone saisi : +33 6 12 34 56 78"
+          "raw": "[2026-12-07T16:06:33.826Z] [INFO]         Téléphone saisi : +33 6 12 34 56 78"
         },
         {
-          "timestamp": "2026-12-01T15:54:14.103Z",
+          "timestamp": "2026-12-07T16:06:34.908Z",
           "category": "INFO",
           "message": "Terminal sélectionné : Terminal 2E",
           "details": "",
-          "raw": "[2026-12-01T15:54:14.103Z] [INFO]         Terminal sélectionné : Terminal 2E"
+          "raw": "[2026-12-07T16:06:34.908Z] [INFO]         Terminal sélectionné : Terminal 2E"
         },
         {
-          "timestamp": "2026-12-01T15:54:14.674Z",
+          "timestamp": "2026-12-07T16:06:35.255Z",
           "category": "INFO",
           "message": "Case CGV cochée",
           "details": "",
-          "raw": "[2026-12-01T15:54:14.674Z] [INFO]         Case CGV cochée"
+          "raw": "[2026-12-07T16:06:35.255Z] [INFO]         Case CGV cochée"
         },
         {
-          "timestamp": "2026-12-01T15:54:15.640Z",
+          "timestamp": "2026-12-07T16:06:36.220Z",
           "category": "PASS",
           "message": "Formulaire /booking prêt pour le paiement Stripe",
           "details": "",
-          "raw": "[2026-12-01T15:54:15.640Z] [PASS]         Formulaire /booking prêt pour le paiement Stripe"
+          "raw": "[2026-12-07T16:06:36.220Z] [PASS]         Formulaire /booking prêt pour le paiement Stripe"
         },
         {
-          "timestamp": "2026-12-01T15:54:17.058Z",
+          "timestamp": "2026-12-07T16:06:36.396Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/parcours_nominal.png",
-          "raw": "[2026-12-01T15:54:17.058Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_nominal.png"
+          "raw": "[2026-12-07T16:06:36.396Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_nominal.png"
         },
         {
-          "timestamp": "2026-12-01T15:54:17.161Z",
+          "timestamp": "2026-12-07T16:06:36.429Z",
           "category": "PASS",
-          "message": "Scénario [parcours_nominal_cdg] terminé en 31.16s",
+          "message": "Scénario [parcours_nominal_cdg] terminé en 38.77s",
           "details": "",
-          "raw": "[2026-12-01T15:54:17.161Z] [PASS]         Scénario [parcours_nominal_cdg] terminé en 31.16s"
+          "raw": "[2026-12-07T16:06:36.429Z] [PASS]         Scénario [parcours_nominal_cdg] terminé en 38.77s"
         }
       ]
     },
@@ -201,7 +208,7 @@
       "title": "Test 2 : Ouverture lien direct Google (Beauvais -> Disneyland)",
       "category": "Parcours client",
       "status": "PASS",
-      "durationSec": 6.73,
+      "durationSec": 5.38,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/flux_acces_direct.png",
@@ -210,60 +217,60 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:54:17.163Z",
+          "timestamp": "2026-12-07T16:06:36.430Z",
           "category": "INFO",
           "message": "Lancement [parcours_acces_deeplink] : Test 2 : Ouverture lien direct Google (Beauvais -> Disneyland)",
           "details": "",
-          "raw": "[2026-12-01T15:54:17.163Z] [INFO]         Lancement [parcours_acces_deeplink] : Test 2 : Ouverture lien direct Google (Beauvais -> Disneyland)"
+          "raw": "[2026-12-07T16:06:36.430Z] [INFO]         Lancement [parcours_acces_deeplink] : Test 2 : Ouverture lien direct Google (Beauvais -> Disneyland)"
         },
         {
-          "timestamp": "2026-12-01T15:54:17.426Z",
+          "timestamp": "2026-12-07T16:06:36.535Z",
           "category": "INFO",
-          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDUvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
+          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTEvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
           "details": "",
-          "raw": "[2026-12-01T15:54:17.426Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDUvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
+          "raw": "[2026-12-07T16:06:36.535Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTEvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
         },
         {
-          "timestamp": "2026-12-01T15:54:19.678Z",
+          "timestamp": "2026-12-07T16:06:37.978Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:54:19.678Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:06:37.978Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:54:21.452Z",
+          "timestamp": "2026-12-07T16:06:39.967Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:54:21.452Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:06:39.967Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:54:22.227Z",
+          "timestamp": "2026-12-07T16:06:40.790Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:54:22.227Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:06:40.790Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:54:23.762Z",
+          "timestamp": "2026-12-07T16:06:41.738Z",
           "category": "PASS",
-          "message": "7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €",
+          "message": "6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €",
           "details": "",
-          "raw": "[2026-12-01T15:54:23.762Z] [PASS]         7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €"
+          "raw": "[2026-12-07T16:06:41.738Z] [PASS]         6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €"
         },
         {
-          "timestamp": "2026-12-01T15:54:23.863Z",
+          "timestamp": "2026-12-07T16:06:41.791Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/flux_acces_direct.png",
-          "raw": "[2026-12-01T15:54:23.863Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/flux_acces_direct.png"
+          "raw": "[2026-12-07T16:06:41.791Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/flux_acces_direct.png"
         },
         {
-          "timestamp": "2026-12-01T15:54:23.895Z",
+          "timestamp": "2026-12-07T16:06:41.806Z",
           "category": "PASS",
-          "message": "Scénario [parcours_acces_deeplink] terminé en 6.73s",
+          "message": "Scénario [parcours_acces_deeplink] terminé en 5.38s",
           "details": "",
-          "raw": "[2026-12-01T15:54:23.895Z] [PASS]         Scénario [parcours_acces_deeplink] terminé en 6.73s"
+          "raw": "[2026-12-07T16:06:41.806Z] [PASS]         Scénario [parcours_acces_deeplink] terminé en 5.38s"
         }
       ]
     },
@@ -272,7 +279,7 @@
       "title": "Test 3 : Réservation Navette Économique + vérification arrêt Terminal 1",
       "category": "Parcours client",
       "status": "PASS",
-      "durationSec": 26.82,
+      "durationSec": 24.19,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/parcours_navette_beauvais.png",
@@ -281,172 +288,172 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:54:23.897Z",
+          "timestamp": "2026-12-07T16:06:41.807Z",
           "category": "INFO",
           "message": "Lancement [parcours_navette_beauvais] : Test 3 : Réservation Navette Économique + vérification arrêt Terminal 1",
           "details": "",
-          "raw": "[2026-12-01T15:54:23.897Z] [INFO]         Lancement [parcours_navette_beauvais] : Test 3 : Réservation Navette Économique + vérification arrêt Terminal 1"
+          "raw": "[2026-12-07T16:06:41.807Z] [INFO]         Lancement [parcours_navette_beauvais] : Test 3 : Réservation Navette Économique + vérification arrêt Terminal 1"
         },
         {
-          "timestamp": "2026-12-01T15:54:24.105Z",
+          "timestamp": "2026-12-07T16:06:41.911Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:54:24.105Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:06:41.911Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:54:28.396Z",
+          "timestamp": "2026-12-07T16:06:45.572Z",
           "category": "INFO",
           "message": "Saisie départ : \"Aéroport de Paris-Beauvais\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:28.396Z] [INFO]         Saisie départ : \"Aéroport de Paris-Beauvais\""
+          "raw": "[2026-12-07T16:06:45.572Z] [INFO]         Saisie départ : \"Aéroport de Paris-Beauvais\""
         },
         {
-          "timestamp": "2026-12-01T15:54:30.809Z",
+          "timestamp": "2026-12-07T16:06:47.881Z",
           "category": "INFO",
           "message": "Départ sélectionné : Aeroportul Beauvais-Tillé (BVA) - Route de l'Aéroport, Tillé",
           "details": "",
-          "raw": "[2026-12-01T15:54:30.809Z] [INFO]         Départ sélectionné : Aeroportul Beauvais-Tillé (BVA) - Route de l'Aéroport, Tillé"
+          "raw": "[2026-12-07T16:06:47.881Z] [INFO]         Départ sélectionné : Aeroportul Beauvais-Tillé (BVA) - Route de l'Aéroport, Tillé"
         },
         {
-          "timestamp": "2026-12-01T15:54:31.426Z",
+          "timestamp": "2026-12-07T16:06:48.494Z",
           "category": "INFO",
           "message": "Saisie destination : \"Disneyland Paris\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:31.426Z] [INFO]         Saisie destination : \"Disneyland Paris\""
+          "raw": "[2026-12-07T16:06:48.494Z] [INFO]         Saisie destination : \"Disneyland Paris\""
         },
         {
-          "timestamp": "2026-12-01T15:54:33.884Z",
+          "timestamp": "2026-12-07T16:06:50.777Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray",
           "details": "",
-          "raw": "[2026-12-01T15:54:33.884Z] [INFO]         Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray"
+          "raw": "[2026-12-07T16:06:50.777Z] [INFO]         Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray"
         },
         {
-          "timestamp": "2026-12-01T15:54:34.609Z",
+          "timestamp": "2026-12-07T16:06:51.509Z",
           "category": "INFO",
-          "message": "Date : 05/12/2026 | Heure : 12:00",
+          "message": "Date : 11/12/2026 | Heure : 12:00",
           "details": "",
-          "raw": "[2026-12-01T15:54:34.609Z] [INFO]         Date : 05/12/2026 | Heure : 12:00"
+          "raw": "[2026-12-07T16:06:51.509Z] [INFO]         Date : 11/12/2026 | Heure : 12:00"
         },
         {
-          "timestamp": "2026-12-01T15:54:35.540Z",
+          "timestamp": "2026-12-07T16:06:52.351Z",
           "category": "INFO",
           "message": "Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)",
           "details": "",
-          "raw": "[2026-12-01T15:54:35.540Z] [INFO]         Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
+          "raw": "[2026-12-07T16:06:52.351Z] [INFO]         Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
         },
         {
-          "timestamp": "2026-12-01T15:54:37.663Z",
+          "timestamp": "2026-12-07T16:06:54.074Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:54:37.663Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:06:54.074Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:54:37.732Z",
+          "timestamp": "2026-12-07T16:06:54.371Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:54:37.732Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:06:54.371Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:54:39.986Z",
+          "timestamp": "2026-12-07T16:06:56.549Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:54:39.986Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:06:56.549Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:54:40.346Z",
+          "timestamp": "2026-12-07T16:06:56.911Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:54:40.346Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:06:56.911Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:54:41.281Z",
+          "timestamp": "2026-12-07T16:06:57.845Z",
           "category": "PASS",
-          "message": "7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching...",
+          "message": "6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching...",
           "details": "",
-          "raw": "[2026-12-01T15:54:41.281Z] [PASS]         7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching..."
+          "raw": "[2026-12-07T16:06:57.845Z] [PASS]         6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching..."
         },
         {
-          "timestamp": "2026-12-01T15:54:41.373Z",
+          "timestamp": "2026-12-07T16:06:57.883Z",
           "category": "INFO",
           "message": "Sélection onglet : Navette Économique",
           "details": "",
-          "raw": "[2026-12-01T15:54:41.373Z] [INFO]         Sélection onglet : Navette Économique"
+          "raw": "[2026-12-07T16:06:57.883Z] [INFO]         Sélection onglet : Navette Économique"
         },
         {
-          "timestamp": "2026-12-01T15:54:43.043Z",
+          "timestamp": "2026-12-07T16:06:59.457Z",
           "category": "INFO",
           "message": "Clic sur le bouton \"Choisir\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:43.043Z] [INFO]         Clic sur le bouton \"Choisir\""
+          "raw": "[2026-12-07T16:06:59.457Z] [INFO]         Clic sur le bouton \"Choisir\""
         },
         {
-          "timestamp": "2026-12-01T15:54:46.307Z",
+          "timestamp": "2026-12-07T16:07:02.576Z",
           "category": "PASS",
           "message": "Arrivée sur la page Checkout (/booking)",
           "details": "",
-          "raw": "[2026-12-01T15:54:46.307Z] [PASS]         Arrivée sur la page Checkout (/booking)"
+          "raw": "[2026-12-07T16:07:02.576Z] [PASS]         Arrivée sur la page Checkout (/booking)"
         },
         {
-          "timestamp": "2026-12-01T15:54:46.319Z",
+          "timestamp": "2026-12-07T16:07:02.580Z",
           "category": "PASS",
           "message": "Page /booking chargée — Prix total : 57,80 €",
           "details": "",
-          "raw": "[2026-12-01T15:54:46.319Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
+          "raw": "[2026-12-07T16:07:02.580Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
         },
         {
-          "timestamp": "2026-12-01T15:54:46.329Z",
+          "timestamp": "2026-12-07T16:07:02.582Z",
           "category": "INFO",
           "message": "Remplissage coordonnées passager : Amenallah Jerbi",
           "details": "",
-          "raw": "[2026-12-01T15:54:46.329Z] [INFO]         Remplissage coordonnées passager : Amenallah Jerbi"
+          "raw": "[2026-12-07T16:07:02.582Z] [INFO]         Remplissage coordonnées passager : Amenallah Jerbi"
         },
         {
-          "timestamp": "2026-12-01T15:54:48.842Z",
+          "timestamp": "2026-12-07T16:07:04.513Z",
           "category": "INFO",
           "message": "Téléphone saisi : +33 6 12 34 56 78",
           "details": "",
-          "raw": "[2026-12-01T15:54:48.842Z] [INFO]         Téléphone saisi : +33 6 12 34 56 78"
+          "raw": "[2026-12-07T16:07:04.513Z] [INFO]         Téléphone saisi : +33 6 12 34 56 78"
         },
         {
-          "timestamp": "2026-12-01T15:54:48.849Z",
+          "timestamp": "2026-12-07T16:07:04.516Z",
           "category": "INFO",
           "message": "Arrêt pré-sélectionné vérifié : Terminal 1",
           "details": "",
-          "raw": "[2026-12-01T15:54:48.849Z] [INFO]         Arrêt pré-sélectionné vérifié : Terminal 1"
+          "raw": "[2026-12-07T16:07:04.516Z] [INFO]         Arrêt pré-sélectionné vérifié : Terminal 1"
         },
         {
-          "timestamp": "2026-12-01T15:54:49.268Z",
+          "timestamp": "2026-12-07T16:07:04.872Z",
           "category": "INFO",
           "message": "Case CGV cochée",
           "details": "",
-          "raw": "[2026-12-01T15:54:49.268Z] [INFO]         Case CGV cochée"
+          "raw": "[2026-12-07T16:07:04.872Z] [INFO]         Case CGV cochée"
         },
         {
-          "timestamp": "2026-12-01T15:54:50.239Z",
+          "timestamp": "2026-12-07T16:07:05.845Z",
           "category": "PASS",
           "message": "Formulaire /booking prêt pour le paiement Stripe",
           "details": "",
-          "raw": "[2026-12-01T15:54:50.239Z] [PASS]         Formulaire /booking prêt pour le paiement Stripe"
+          "raw": "[2026-12-07T16:07:05.845Z] [PASS]         Formulaire /booking prêt pour le paiement Stripe"
         },
         {
-          "timestamp": "2026-12-01T15:54:50.648Z",
+          "timestamp": "2026-12-07T16:07:05.958Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/parcours_navette_beauvais.png",
-          "raw": "[2026-12-01T15:54:50.648Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_navette_beauvais.png"
+          "raw": "[2026-12-07T16:07:05.958Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_navette_beauvais.png"
         },
         {
-          "timestamp": "2026-12-01T15:54:50.720Z",
+          "timestamp": "2026-12-07T16:07:05.994Z",
           "category": "PASS",
-          "message": "Scénario [parcours_navette_beauvais] terminé en 26.82s",
+          "message": "Scénario [parcours_navette_beauvais] terminé en 24.19s",
           "details": "",
-          "raw": "[2026-12-01T15:54:50.720Z] [PASS]         Scénario [parcours_navette_beauvais] terminé en 26.82s"
+          "raw": "[2026-12-07T16:07:05.994Z] [PASS]         Scénario [parcours_navette_beauvais] terminé en 24.19s"
         }
       ]
     },
@@ -455,7 +462,7 @@
       "title": "Test 4 : Changement de langue en Anglais (/en)",
       "category": "Multi-langue",
       "status": "PASS",
-      "durationSec": 19.72,
+      "durationSec": 15.49,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/parcours_multilingue_en.png",
@@ -464,130 +471,123 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:54:50.721Z",
+          "timestamp": "2026-12-07T16:07:05.994Z",
           "category": "INFO",
           "message": "Lancement [parcours_multilingue_en] : Test 4 : Changement de langue en Anglais (/en)",
           "details": "",
-          "raw": "[2026-12-01T15:54:50.721Z] [INFO]         Lancement [parcours_multilingue_en] : Test 4 : Changement de langue en Anglais (/en)"
+          "raw": "[2026-12-07T16:07:05.994Z] [INFO]         Lancement [parcours_multilingue_en] : Test 4 : Changement de langue en Anglais (/en)"
         },
         {
-          "timestamp": "2026-12-01T15:54:50.991Z",
+          "timestamp": "2026-12-07T16:07:06.121Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:54:50.991Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:07:06.121Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:54:55.297Z",
+          "timestamp": "2026-12-07T16:07:09.430Z",
           "category": "INFO",
           "message": "Changement de langue FR -> EN",
           "details": "",
-          "raw": "[2026-12-01T15:54:55.297Z] [INFO]         Changement de langue FR -> EN"
+          "raw": "[2026-12-07T16:07:09.430Z] [INFO]         Changement de langue FR -> EN"
         },
         {
-          "timestamp": "2026-12-01T15:54:55.326Z",
+          "timestamp": "2026-12-07T16:07:09.443Z",
           "category": "PASS",
           "message": "Version anglaise active (https://www.ozeroute.com/en)",
           "details": "",
-          "raw": "[2026-12-01T15:54:55.326Z] [PASS]         Version anglaise active (https://www.ozeroute.com/en)"
+          "raw": "[2026-12-07T16:07:09.443Z] [PASS]         Version anglaise active (https://www.ozeroute.com/en)"
         },
         {
-          "timestamp": "2026-12-01T15:54:55.330Z",
+          "timestamp": "2026-12-07T16:07:09.449Z",
           "category": "INFO",
           "message": "Saisie départ : \"Beauvais\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:55.330Z] [INFO]         Saisie départ : \"Beauvais\""
+          "raw": "[2026-12-07T16:07:09.449Z] [INFO]         Saisie départ : \"Beauvais\""
         },
         {
-          "timestamp": "2026-12-01T15:54:57.695Z",
+          "timestamp": "2026-12-07T16:07:11.743Z",
           "category": "INFO",
           "message": "Départ sélectionné : Beauvais–Tillé Airport (BVA) - Route de l'Aéroport, Tillé",
           "details": "",
-          "raw": "[2026-12-01T15:54:57.695Z] [INFO]         Départ sélectionné : Beauvais–Tillé Airport (BVA) - Route de l'Aéroport, Tillé"
+          "raw": "[2026-12-07T16:07:11.743Z] [INFO]         Départ sélectionné : Beauvais–Tillé Airport (BVA) - Route de l'Aéroport, Tillé"
         },
         {
-          "timestamp": "2026-12-01T15:54:58.318Z",
+          "timestamp": "2026-12-07T16:07:12.356Z",
           "category": "INFO",
           "message": "Saisie destination : \"Disneyland Paris\"",
           "details": "",
-          "raw": "[2026-12-01T15:54:58.318Z] [INFO]         Saisie destination : \"Disneyland Paris\""
+          "raw": "[2026-12-07T16:07:12.356Z] [INFO]         Saisie destination : \"Disneyland Paris\""
         },
         {
-          "timestamp": "2026-12-01T15:55:00.773Z",
+          "timestamp": "2026-12-07T16:07:14.729Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray",
           "details": "",
-          "raw": "[2026-12-01T15:55:00.773Z] [INFO]         Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray"
+          "raw": "[2026-12-07T16:07:14.729Z] [INFO]         Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray"
         },
         {
-          "timestamp": "2026-12-01T15:55:01.489Z",
+          "timestamp": "2026-12-07T16:07:15.437Z",
           "category": "INFO",
-          "message": "Date : 05/12/2026 | Heure : 12:00",
+          "message": "Date : 11/12/2026 | Heure : 12:00",
           "details": "",
-          "raw": "[2026-12-01T15:55:01.489Z] [INFO]         Date : 05/12/2026 | Heure : 12:00"
+          "raw": "[2026-12-07T16:07:15.437Z] [INFO]         Date : 11/12/2026 | Heure : 12:00"
         },
         {
-          "timestamp": "2026-12-01T15:55:02.407Z",
+          "timestamp": "2026-12-07T16:07:16.278Z",
           "category": "INFO",
           "message": "Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)",
           "details": "",
-          "raw": "[2026-12-01T15:55:02.407Z] [INFO]         Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
+          "raw": "[2026-12-07T16:07:16.278Z] [INFO]         Passagers : 2 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
         },
         {
-          "timestamp": "2026-12-01T15:55:04.524Z",
+          "timestamp": "2026-12-07T16:07:17.974Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:55:04.524Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:07:17.974Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:55:04.602Z",
+          "timestamp": "2026-12-07T16:07:18.263Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:55:04.602Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:07:18.263Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:55:06.842Z",
+          "timestamp": "2026-12-07T16:07:20.460Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:55:06.842Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:07:20.460Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:55:07.070Z",
-          "category": "RÉSEAU / 404",
-          "message": "Appel API en 404 détecté",
-          "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:55:07.070Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
-        },
-        {
-          "timestamp": "2026-12-01T15:55:10.303Z",
+          "timestamp": "2026-12-07T16:07:21.394Z",
           "category": "PASS",
-          "message": "7 offre(s) affichée(s) — Best price | Economy Shuttle | 57,80 € | Best comfort | Private transfer | From | 175,00 €",
+          "message": "6 offre(s) affichée(s) — Best price | Economy Shuttle | 57,80 € | Best comfort | Private transfer | Searching...",
           "details": "",
-          "raw": "[2026-12-01T15:55:10.303Z] [PASS]         7 offre(s) affichée(s) — Best price | Economy Shuttle | 57,80 € | Best comfort | Private transfer | From | 175,00 €"
+          "raw": "[2026-12-07T16:07:21.394Z] [PASS]         6 offre(s) affichée(s) — Best price | Economy Shuttle | 57,80 € | Best comfort | Private transfer | Searching..."
         },
         {
-          "timestamp": "2026-12-01T15:55:10.306Z",
+          "timestamp": "2026-12-07T16:07:21.397Z",
           "category": "PASS",
-          "message": "Libellés anglais vérifiés : Best price, Economy Shuttle, Best comfort, Private transfer, Choose, Select",
+          "message": "Libellés anglais vérifiés : Best price, Economy Shuttle, Best comfort, Private transfer, Choose",
           "details": "",
-          "raw": "[2026-12-01T15:55:10.306Z] [PASS]         Libellés anglais vérifiés : Best price, Economy Shuttle, Best comfort, Private transfer, Choose, Select"
+          "raw": "[2026-12-07T16:07:21.397Z] [PASS]         Libellés anglais vérifiés : Best price, Economy Shuttle, Best comfort, Private transfer, Choose"
         },
         {
-          "timestamp": "2026-12-01T15:55:10.396Z",
+          "timestamp": "2026-12-07T16:07:21.466Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/parcours_multilingue_en.png",
-          "raw": "[2026-12-01T15:55:10.396Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_multilingue_en.png"
+          "raw": "[2026-12-07T16:07:21.466Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_multilingue_en.png"
         },
         {
-          "timestamp": "2026-12-01T15:55:10.437Z",
+          "timestamp": "2026-12-07T16:07:21.484Z",
           "category": "PASS",
-          "message": "Scénario [parcours_multilingue_en] terminé en 19.72s",
+          "message": "Scénario [parcours_multilingue_en] terminé en 15.49s",
           "details": "",
-          "raw": "[2026-12-01T15:55:10.437Z] [PASS]         Scénario [parcours_multilingue_en] terminé en 19.72s"
+          "raw": "[2026-12-07T16:07:21.484Z] [PASS]         Scénario [parcours_multilingue_en] terminé en 15.49s"
         }
       ]
     },
@@ -596,7 +596,7 @@
       "title": "Test 5 : Nouvelle page Excursions (/excursions/versailles)",
       "category": "Nouveaux modules",
       "status": "PASS",
-      "durationSec": 8.93,
+      "durationSec": 7.69,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/excursion_versailles.png",
@@ -605,39 +605,39 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:55:10.438Z",
+          "timestamp": "2026-12-07T16:07:21.486Z",
           "category": "INFO",
           "message": "Lancement [parcours_excursion_versailles] : Test 5 : Nouvelle page Excursions (/excursions/versailles)",
           "details": "",
-          "raw": "[2026-12-01T15:55:10.438Z] [INFO]         Lancement [parcours_excursion_versailles] : Test 5 : Nouvelle page Excursions (/excursions/versailles)"
+          "raw": "[2026-12-07T16:07:21.486Z] [INFO]         Lancement [parcours_excursion_versailles] : Test 5 : Nouvelle page Excursions (/excursions/versailles)"
         },
         {
-          "timestamp": "2026-12-01T15:55:10.642Z",
+          "timestamp": "2026-12-07T16:07:21.584Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/excursions/versailles",
           "details": "",
-          "raw": "[2026-12-01T15:55:10.642Z] [INFO]         Navigation vers : https://www.ozeroute.com/excursions/versailles"
+          "raw": "[2026-12-07T16:07:21.584Z] [INFO]         Navigation vers : https://www.ozeroute.com/excursions/versailles"
         },
         {
-          "timestamp": "2026-12-01T15:55:18.978Z",
+          "timestamp": "2026-12-07T16:07:29.013Z",
           "category": "PASS",
           "message": "Formulaire excursion vérifié (190 € — note CSS: checkbox appearance:none)",
           "details": "",
-          "raw": "[2026-12-01T15:55:18.978Z] [PASS]         Formulaire excursion vérifié (190 € — note CSS: checkbox appearance:none)"
+          "raw": "[2026-12-07T16:07:29.013Z] [PASS]         Formulaire excursion vérifié (190 € — note CSS: checkbox appearance:none)"
         },
         {
-          "timestamp": "2026-12-01T15:55:19.340Z",
+          "timestamp": "2026-12-07T16:07:29.151Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/excursion_versailles.png",
-          "raw": "[2026-12-01T15:55:19.340Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/excursion_versailles.png"
+          "raw": "[2026-12-07T16:07:29.151Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/excursion_versailles.png"
         },
         {
-          "timestamp": "2026-12-01T15:55:19.365Z",
+          "timestamp": "2026-12-07T16:07:29.176Z",
           "category": "PASS",
-          "message": "Scénario [parcours_excursion_versailles] terminé en 8.93s",
+          "message": "Scénario [parcours_excursion_versailles] terminé en 7.69s",
           "details": "",
-          "raw": "[2026-12-01T15:55:19.365Z] [PASS]         Scénario [parcours_excursion_versailles] terminé en 8.93s"
+          "raw": "[2026-12-07T16:07:29.176Z] [PASS]         Scénario [parcours_excursion_versailles] terminé en 7.69s"
         }
       ]
     },
@@ -646,7 +646,7 @@
       "title": "Test 6 : Bug Mise à disposition (prix modifiable à 1€ dans l'URL + tarif 11H=12H)",
       "category": "Bugs trouvés",
       "status": "PASS",
-      "durationSec": 31.63,
+      "durationSec": 30.07,
       "anomalyDetected": true,
       "anomalyDetails": "1) Sur /booking, le paramètre URL 'offer=' contient le prix en Base64 sans vérification : en changeant prices[\"3H\"]=160 à 1, la page affiche \"1,00 €\". 2) Dans la réponse API /v1/common/privates, 11H et 12H ont le même tarif sur 5 véhicule(s) : Berline Eco (3) (587€=587€), Luxury (3) (733€=733€), Van Eco (7) (733€=733€), Van Luxury (7) (1027€=1027€), Van Eco Plus (8) (807€=807€).",
       "screenshot": "../screenshots/mise_a_dispo_bug.png",
@@ -655,151 +655,151 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:55:19.366Z",
+          "timestamp": "2026-12-07T16:07:29.178Z",
           "category": "INFO",
           "message": "Lancement [audit_bug_mise_a_disposition] : Test 6 : Bug Mise à disposition (prix modifiable à 1€ dans l'URL + tarif 11H=12H)",
           "details": "",
-          "raw": "[2026-12-01T15:55:19.366Z] [INFO]         Lancement [audit_bug_mise_a_disposition] : Test 6 : Bug Mise à disposition (prix modifiable à 1€ dans l'URL + tarif 11H=12H)"
+          "raw": "[2026-12-07T16:07:29.178Z] [INFO]         Lancement [audit_bug_mise_a_disposition] : Test 6 : Bug Mise à disposition (prix modifiable à 1€ dans l'URL + tarif 11H=12H)"
         },
         {
-          "timestamp": "2026-12-01T15:55:19.620Z",
+          "timestamp": "2026-12-07T16:07:29.304Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/mise-a-disposition",
           "details": "",
-          "raw": "[2026-12-01T15:55:19.620Z] [INFO]         Navigation vers : https://www.ozeroute.com/mise-a-disposition"
+          "raw": "[2026-12-07T16:07:29.304Z] [INFO]         Navigation vers : https://www.ozeroute.com/mise-a-disposition"
         },
         {
-          "timestamp": "2026-12-01T15:55:23.717Z",
+          "timestamp": "2026-12-07T16:07:32.527Z",
           "category": "INFO",
           "message": "Saisie départ : \"Gare de Lyon\"",
           "details": "",
-          "raw": "[2026-12-01T15:55:23.717Z] [INFO]         Saisie départ : \"Gare de Lyon\""
+          "raw": "[2026-12-07T16:07:32.527Z] [INFO]         Saisie départ : \"Gare de Lyon\""
         },
         {
-          "timestamp": "2026-12-01T15:55:26.126Z",
+          "timestamp": "2026-12-07T16:07:34.854Z",
           "category": "INFO",
           "message": "Départ sélectionné : Gare de Lyon - Place Louis-Armand, Paris, France",
           "details": "",
-          "raw": "[2026-12-01T15:55:26.126Z] [INFO]         Départ sélectionné : Gare de Lyon - Place Louis-Armand, Paris, France"
+          "raw": "[2026-12-07T16:07:34.854Z] [INFO]         Départ sélectionné : Gare de Lyon - Place Louis-Armand, Paris, France"
         },
         {
-          "timestamp": "2026-12-01T15:55:26.752Z",
+          "timestamp": "2026-12-07T16:07:35.499Z",
           "category": "INFO",
           "message": "Saisie destination : \"Tour Eiffel\"",
           "details": "",
-          "raw": "[2026-12-01T15:55:26.752Z] [INFO]         Saisie destination : \"Tour Eiffel\""
+          "raw": "[2026-12-07T16:07:35.499Z] [INFO]         Saisie destination : \"Tour Eiffel\""
         },
         {
-          "timestamp": "2026-12-01T15:55:29.235Z",
+          "timestamp": "2026-12-07T16:07:37.787Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Tour Eiffel - Avenue Gustave Eiffel, Paris",
           "details": "",
-          "raw": "[2026-12-01T15:55:29.235Z] [INFO]         Destination sélectionnée : Tour Eiffel - Avenue Gustave Eiffel, Paris"
+          "raw": "[2026-12-07T16:07:37.787Z] [INFO]         Destination sélectionnée : Tour Eiffel - Avenue Gustave Eiffel, Paris"
         },
         {
-          "timestamp": "2026-12-01T15:55:29.953Z",
+          "timestamp": "2026-12-07T16:07:38.496Z",
           "category": "INFO",
-          "message": "Date : 06/12/2026 | Heure : 14:00",
+          "message": "Date : 12/12/2026 | Heure : 14:00",
           "details": "",
-          "raw": "[2026-12-01T15:55:29.953Z] [INFO]         Date : 06/12/2026 | Heure : 14:00"
+          "raw": "[2026-12-07T16:07:38.496Z] [INFO]         Date : 12/12/2026 | Heure : 14:00"
         },
         {
-          "timestamp": "2026-12-01T15:55:30.886Z",
+          "timestamp": "2026-12-07T16:07:39.337Z",
           "category": "INFO",
           "message": "Passagers : 1 Adulte(s), 0 Enfant(s), 0 Bébé(s)",
           "details": "",
-          "raw": "[2026-12-01T15:55:30.886Z] [INFO]         Passagers : 1 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
+          "raw": "[2026-12-07T16:07:39.337Z] [INFO]         Passagers : 1 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
         },
         {
-          "timestamp": "2026-12-01T15:55:32.692Z",
+          "timestamp": "2026-12-07T16:07:41.000Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:55:32.692Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:07:41.000Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:55:34.943Z",
+          "timestamp": "2026-12-07T16:07:43.167Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:55:34.943Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:07:43.167Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:55:38.266Z",
+          "timestamp": "2026-12-07T16:07:45.948Z",
           "category": "PASS",
           "message": "6 offre(s) affichée(s) — Berline Eco (3) | Toyota, Skoda ou similaire | 14:00 | Gare de Lyon | Durée | 3H | Durée (h) | Max : 3 passagers / véhicule | 3 x | 160,00 € | Choisir",
           "details": "",
-          "raw": "[2026-12-01T15:55:38.266Z] [PASS]         6 offre(s) affichée(s) — Berline Eco (3) | Toyota, Skoda ou similaire | 14:00 | Gare de Lyon | Durée | 3H | Durée (h) | Max : 3 passagers / véhicule | 3 x | 160,00 € | Choisir"
+          "raw": "[2026-12-07T16:07:45.948Z] [PASS]         6 offre(s) affichée(s) — Berline Eco (3) | Toyota, Skoda ou similaire | 14:00 | Gare de Lyon | Durée | 3H | Durée (h) | Max : 3 passagers / véhicule | 3 x | 160,00 € | Choisir"
         },
         {
-          "timestamp": "2026-12-01T15:55:38.295Z",
+          "timestamp": "2026-12-07T16:07:45.960Z",
           "category": "INFO",
           "message": "Clic sur le bouton \"Choisir\"",
           "details": "",
-          "raw": "[2026-12-01T15:55:38.295Z] [INFO]         Clic sur le bouton \"Choisir\""
+          "raw": "[2026-12-07T16:07:45.960Z] [INFO]         Clic sur le bouton \"Choisir\""
         },
         {
-          "timestamp": "2026-12-01T15:55:39.829Z",
+          "timestamp": "2026-12-07T16:07:47.392Z",
           "category": "INFO",
           "message": "Validation de la modale \"Bagages Transportés\"",
           "details": "",
-          "raw": "[2026-12-01T15:55:39.829Z] [INFO]         Validation de la modale \"Bagages Transportés\""
+          "raw": "[2026-12-07T16:07:47.392Z] [INFO]         Validation de la modale \"Bagages Transportés\""
         },
         {
-          "timestamp": "2026-12-01T15:55:42.665Z",
+          "timestamp": "2026-12-07T16:07:50.053Z",
           "category": "PASS",
           "message": "Arrivée sur la page Checkout (/booking)",
           "details": "",
-          "raw": "[2026-12-01T15:55:42.665Z] [PASS]         Arrivée sur la page Checkout (/booking)"
+          "raw": "[2026-12-07T16:07:50.053Z] [PASS]         Arrivée sur la page Checkout (/booking)"
         },
         {
-          "timestamp": "2026-12-01T15:55:47.157Z",
+          "timestamp": "2026-12-07T16:07:55.241Z",
           "category": "INFO",
           "message": "Remplissage coordonnées passager : Amenallah Jerbi",
           "details": "",
-          "raw": "[2026-12-01T15:55:47.157Z] [INFO]         Remplissage coordonnées passager : Amenallah Jerbi"
+          "raw": "[2026-12-07T16:07:55.241Z] [INFO]         Remplissage coordonnées passager : Amenallah Jerbi"
         },
         {
-          "timestamp": "2026-12-01T15:55:49.640Z",
+          "timestamp": "2026-12-07T16:07:57.575Z",
           "category": "INFO",
           "message": "Téléphone saisi : +33 6 12 34 56 78",
           "details": "",
-          "raw": "[2026-12-01T15:55:49.640Z] [INFO]         Téléphone saisi : +33 6 12 34 56 78"
+          "raw": "[2026-12-07T16:07:57.575Z] [INFO]         Téléphone saisi : +33 6 12 34 56 78"
         },
         {
-          "timestamp": "2026-12-01T15:55:49.888Z",
+          "timestamp": "2026-12-07T16:07:57.856Z",
           "category": "INFO",
           "message": "Case CGV cochée",
           "details": "",
-          "raw": "[2026-12-01T15:55:49.888Z] [INFO]         Case CGV cochée"
+          "raw": "[2026-12-07T16:07:57.856Z] [INFO]         Case CGV cochée"
         },
         {
-          "timestamp": "2026-12-01T15:55:50.410Z",
+          "timestamp": "2026-12-07T16:07:58.371Z",
           "category": "PASS",
           "message": "Formulaire /booking prêt pour le paiement Stripe",
           "details": "",
-          "raw": "[2026-12-01T15:55:50.410Z] [PASS]         Formulaire /booking prêt pour le paiement Stripe"
+          "raw": "[2026-12-07T16:07:58.371Z] [PASS]         Formulaire /booking prêt pour le paiement Stripe"
         },
         {
-          "timestamp": "2026-12-01T15:55:50.466Z",
+          "timestamp": "2026-12-07T16:07:58.400Z",
           "category": "BUG P1",
           "message": "1) Sur /booking, le paramètre URL 'offer=' contient le prix en Base64 sans vérification : en changeant prices[\"3H\"]=160 à 1, la page affiche \"1,00 €\". 2) Dans la réponse API /v1/common/privates, 11H et 12H ont le même tarif sur 5 véhicule(s) : Berline Eco (3) (587€=587€), Luxury (3) (733€=733€), Van Eco (7) (733€=733€), Van Luxury (7) (1027€=1027€), Van Eco Plus (8) (807€=807€).",
           "details": "",
-          "raw": "[2026-12-01T15:55:50.466Z] [BUG P1]       1) Sur /booking, le paramètre URL 'offer=' contient le prix en Base64 sans vérification : en changeant prices[\"3H\"]=160 à 1, la page affiche \"1,00 €\". 2) Dans la réponse API /v1/common/privates, 11H et 12H ont le même tarif sur 5 véhicule(s) : Berline Eco (3) (587€=587€), Luxury (3) (733€=733€), Van Eco (7) (733€=733€), Van Luxury (7) (1027€=1027€), Van Eco Plus (8) (807€=807€)."
+          "raw": "[2026-12-07T16:07:58.400Z] [BUG P1]       1) Sur /booking, le paramètre URL 'offer=' contient le prix en Base64 sans vérification : en changeant prices[\"3H\"]=160 à 1, la page affiche \"1,00 €\". 2) Dans la réponse API /v1/common/privates, 11H et 12H ont le même tarif sur 5 véhicule(s) : Berline Eco (3) (587€=587€), Luxury (3) (733€=733€), Van Eco (7) (733€=733€), Van Luxury (7) (1027€=1027€), Van Eco Plus (8) (807€=807€)."
         },
         {
-          "timestamp": "2026-12-01T15:55:50.936Z",
+          "timestamp": "2026-12-07T16:07:59.028Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/mise_a_dispo_bug.png",
-          "raw": "[2026-12-01T15:55:50.936Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/mise_a_dispo_bug.png"
+          "raw": "[2026-12-07T16:07:59.028Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/mise_a_dispo_bug.png"
         },
         {
-          "timestamp": "2026-12-01T15:55:51.000Z",
+          "timestamp": "2026-12-07T16:07:59.250Z",
           "category": "PASS",
-          "message": "Scénario [audit_bug_mise_a_disposition] terminé en 31.63s",
+          "message": "Scénario [audit_bug_mise_a_disposition] terminé en 30.07s",
           "details": "",
-          "raw": "[2026-12-01T15:55:51.000Z] [PASS]         Scénario [audit_bug_mise_a_disposition] terminé en 31.63s"
+          "raw": "[2026-12-07T16:07:59.250Z] [PASS]         Scénario [audit_bug_mise_a_disposition] terminé en 30.07s"
         }
       ]
     },
@@ -808,7 +808,7 @@
       "title": "Test 7 : Bug même adresse départ et arrivée (Orly -> Orly à 31,25€)",
       "category": "Bugs trouvés",
       "status": "PASS",
-      "durationSec": 18.72,
+      "durationSec": 20.94,
       "anomalyDetected": true,
       "anomalyDetails": "Même adresse départ et arrivée (Orly -> Orly, 0 km) acceptée sans erreur et facturée 31,25 €.",
       "screenshot": "../screenshots/03_bug_metier_orly_orly_0km_31euros.png",
@@ -817,116 +817,116 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:55:51.001Z",
+          "timestamp": "2026-12-07T16:07:59.254Z",
           "category": "INFO",
           "message": "Lancement [audit_faille_metier_0km] : Test 7 : Bug même adresse départ et arrivée (Orly -> Orly à 31,25€)",
           "details": "",
-          "raw": "[2026-12-01T15:55:51.001Z] [INFO]         Lancement [audit_faille_metier_0km] : Test 7 : Bug même adresse départ et arrivée (Orly -> Orly à 31,25€)"
+          "raw": "[2026-12-07T16:07:59.254Z] [INFO]         Lancement [audit_faille_metier_0km] : Test 7 : Bug même adresse départ et arrivée (Orly -> Orly à 31,25€)"
         },
         {
-          "timestamp": "2026-12-01T15:55:51.275Z",
+          "timestamp": "2026-12-07T16:07:59.637Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:55:51.275Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:07:59.637Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:55:55.420Z",
+          "timestamp": "2026-12-07T16:08:04.291Z",
           "category": "INFO",
           "message": "Saisie départ : \"Aéroport de Paris-Orly\"",
           "details": "",
-          "raw": "[2026-12-01T15:55:55.420Z] [INFO]         Saisie départ : \"Aéroport de Paris-Orly\""
+          "raw": "[2026-12-07T16:08:04.291Z] [INFO]         Saisie départ : \"Aéroport de Paris-Orly\""
         },
         {
-          "timestamp": "2026-12-01T15:55:57.876Z",
+          "timestamp": "2026-12-07T16:08:06.913Z",
           "category": "INFO",
           "message": "Départ sélectionné : Aéroport de Paris-Orly (ORY) - Orly",
           "details": "",
-          "raw": "[2026-12-01T15:55:57.876Z] [INFO]         Départ sélectionné : Aéroport de Paris-Orly (ORY) - Orly"
+          "raw": "[2026-12-07T16:08:06.913Z] [INFO]         Départ sélectionné : Aéroport de Paris-Orly (ORY) - Orly"
         },
         {
-          "timestamp": "2026-12-01T15:55:58.503Z",
+          "timestamp": "2026-12-07T16:08:07.542Z",
           "category": "INFO",
           "message": "Saisie destination : \"Aéroport de Paris-Orly\"",
           "details": "",
-          "raw": "[2026-12-01T15:55:58.503Z] [INFO]         Saisie destination : \"Aéroport de Paris-Orly\""
+          "raw": "[2026-12-07T16:08:07.542Z] [INFO]         Saisie destination : \"Aéroport de Paris-Orly\""
         },
         {
-          "timestamp": "2026-12-01T15:56:01.137Z",
+          "timestamp": "2026-12-07T16:08:10.405Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Aéroport de Paris-Orly (ORY) - Orly",
           "details": "",
-          "raw": "[2026-12-01T15:56:01.137Z] [INFO]         Destination sélectionnée : Aéroport de Paris-Orly (ORY) - Orly"
+          "raw": "[2026-12-07T16:08:10.405Z] [INFO]         Destination sélectionnée : Aéroport de Paris-Orly (ORY) - Orly"
         },
         {
-          "timestamp": "2026-12-01T15:56:01.858Z",
+          "timestamp": "2026-12-07T16:08:11.125Z",
           "category": "INFO",
-          "message": "Date : 05/12/2026 | Heure : 14:00",
+          "message": "Date : 11/12/2026 | Heure : 14:00",
           "details": "",
-          "raw": "[2026-12-01T15:56:01.858Z] [INFO]         Date : 05/12/2026 | Heure : 14:00"
+          "raw": "[2026-12-07T16:08:11.125Z] [INFO]         Date : 11/12/2026 | Heure : 14:00"
         },
         {
-          "timestamp": "2026-12-01T15:56:02.762Z",
+          "timestamp": "2026-12-07T16:08:12.017Z",
           "category": "INFO",
           "message": "Passagers : 1 Adulte(s), 0 Enfant(s), 0 Bébé(s)",
           "details": "",
-          "raw": "[2026-12-01T15:56:02.762Z] [INFO]         Passagers : 1 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
+          "raw": "[2026-12-07T16:08:12.017Z] [INFO]         Passagers : 1 Adulte(s), 0 Enfant(s), 0 Bébé(s)"
         },
         {
-          "timestamp": "2026-12-01T15:56:04.482Z",
+          "timestamp": "2026-12-07T16:08:13.663Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:56:04.482Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:08:13.663Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:56:04.502Z",
+          "timestamp": "2026-12-07T16:08:13.985Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:56:04.502Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:08:13.985Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:56:06.442Z",
-          "category": "RÉSEAU / 404",
-          "message": "Appel API en 404 détecté",
-          "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:56:06.442Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
-        },
-        {
-          "timestamp": "2026-12-01T15:56:06.745Z",
+          "timestamp": "2026-12-07T16:08:16.443Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:56:06.745Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:08:16.443Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:56:09.572Z",
+          "timestamp": "2026-12-07T16:08:16.482Z",
+          "category": "RÉSEAU / 404",
+          "message": "Appel API en 404 détecté",
+          "details": "https://api.ozeroute.com/v1/common/promo",
+          "raw": "[2026-12-07T16:08:16.482Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+        },
+        {
+          "timestamp": "2026-12-07T16:08:19.932Z",
           "category": "PASS",
           "message": "6 offre(s) affichée(s) — Best comfort | Transfert privé | A partir de | 31,25 €",
           "details": "",
-          "raw": "[2026-12-01T15:56:09.572Z] [PASS]         6 offre(s) affichée(s) — Best comfort | Transfert privé | A partir de | 31,25 €"
+          "raw": "[2026-12-07T16:08:19.932Z] [PASS]         6 offre(s) affichée(s) — Best comfort | Transfert privé | A partir de | 31,25 €"
         },
         {
-          "timestamp": "2026-12-01T15:56:09.582Z",
+          "timestamp": "2026-12-07T16:08:19.951Z",
           "category": "BUG P1",
           "message": "Même adresse départ et arrivée (Orly -> Orly, 0 km) acceptée sans erreur et facturée 31,25 €.",
           "details": "",
-          "raw": "[2026-12-01T15:56:09.582Z] [BUG P1]       Même adresse départ et arrivée (Orly -> Orly, 0 km) acceptée sans erreur et facturée 31,25 €."
+          "raw": "[2026-12-07T16:08:19.951Z] [BUG P1]       Même adresse départ et arrivée (Orly -> Orly, 0 km) acceptée sans erreur et facturée 31,25 €."
         },
         {
-          "timestamp": "2026-12-01T15:56:09.676Z",
+          "timestamp": "2026-12-07T16:08:20.118Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/03_bug_metier_orly_orly_0km_31euros.png",
-          "raw": "[2026-12-01T15:56:09.676Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/03_bug_metier_orly_orly_0km_31euros.png"
+          "raw": "[2026-12-07T16:08:20.118Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/03_bug_metier_orly_orly_0km_31euros.png"
         },
         {
-          "timestamp": "2026-12-01T15:56:09.721Z",
+          "timestamp": "2026-12-07T16:08:20.194Z",
           "category": "PASS",
-          "message": "Scénario [audit_faille_metier_0km] terminé en 18.72s",
+          "message": "Scénario [audit_faille_metier_0km] terminé en 20.94s",
           "details": "",
-          "raw": "[2026-12-01T15:56:09.721Z] [PASS]         Scénario [audit_faille_metier_0km] terminé en 18.72s"
+          "raw": "[2026-12-07T16:08:20.194Z] [PASS]         Scénario [audit_faille_metier_0km] terminé en 20.94s"
         }
       ]
     },
@@ -935,7 +935,7 @@
       "title": "Test 8 : Formulaire sans passager (message 'Faut avoir au moin un adulte')",
       "category": "Bugs trouvés",
       "status": "PASS",
-      "durationSec": 16.36,
+      "durationSec": 17.86,
       "anomalyDetected": true,
       "anomalyDetails": "Message de validation avec faute d'orthographe sur le champ passagers : \"Faut avoir au moin un adulte\" (manque le 's' à moins).",
       "screenshot": "../screenshots/validation_champs_requis.png",
@@ -944,81 +944,81 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:56:09.722Z",
+          "timestamp": "2026-12-07T16:08:20.208Z",
           "category": "INFO",
           "message": "Lancement [audit_validation_typo_ui] : Test 8 : Formulaire sans passager (message 'Faut avoir au moin un adulte')",
           "details": "",
-          "raw": "[2026-12-01T15:56:09.722Z] [INFO]         Lancement [audit_validation_typo_ui] : Test 8 : Formulaire sans passager (message 'Faut avoir au moin un adulte')"
+          "raw": "[2026-12-07T16:08:20.208Z] [INFO]         Lancement [audit_validation_typo_ui] : Test 8 : Formulaire sans passager (message 'Faut avoir au moin un adulte')"
         },
         {
-          "timestamp": "2026-12-01T15:56:09.933Z",
+          "timestamp": "2026-12-07T16:08:20.524Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:56:09.933Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:08:20.524Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:56:14.223Z",
+          "timestamp": "2026-12-07T16:08:25.431Z",
           "category": "INFO",
           "message": "Saisie départ : \"Gare de Lyon, Paris\"",
           "details": "",
-          "raw": "[2026-12-01T15:56:14.223Z] [INFO]         Saisie départ : \"Gare de Lyon, Paris\""
+          "raw": "[2026-12-07T16:08:25.431Z] [INFO]         Saisie départ : \"Gare de Lyon, Paris\""
         },
         {
-          "timestamp": "2026-12-01T15:56:16.591Z",
+          "timestamp": "2026-12-07T16:08:28.019Z",
           "category": "INFO",
           "message": "Départ sélectionné : Gare de Lyon - Place Louis Armand, Paris",
           "details": "",
-          "raw": "[2026-12-01T15:56:16.591Z] [INFO]         Départ sélectionné : Gare de Lyon - Place Louis Armand, Paris"
+          "raw": "[2026-12-07T16:08:28.019Z] [INFO]         Départ sélectionné : Gare de Lyon - Place Louis Armand, Paris"
         },
         {
-          "timestamp": "2026-12-01T15:56:17.217Z",
+          "timestamp": "2026-12-07T16:08:28.653Z",
           "category": "INFO",
           "message": "Saisie destination : \"Aéroport de Paris-Orly\"",
           "details": "",
-          "raw": "[2026-12-01T15:56:17.217Z] [INFO]         Saisie destination : \"Aéroport de Paris-Orly\""
+          "raw": "[2026-12-07T16:08:28.653Z] [INFO]         Saisie destination : \"Aéroport de Paris-Orly\""
         },
         {
-          "timestamp": "2026-12-01T15:56:19.600Z",
+          "timestamp": "2026-12-07T16:08:31.295Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Aéroport de Paris-Orly (ORY) - Orly",
           "details": "",
-          "raw": "[2026-12-01T15:56:19.600Z] [INFO]         Destination sélectionnée : Aéroport de Paris-Orly (ORY) - Orly"
+          "raw": "[2026-12-07T16:08:31.295Z] [INFO]         Destination sélectionnée : Aéroport de Paris-Orly (ORY) - Orly"
         },
         {
-          "timestamp": "2026-12-01T15:56:20.327Z",
+          "timestamp": "2026-12-07T16:08:32.015Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:56:20.327Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:08:32.015Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:56:25.813Z",
+          "timestamp": "2026-12-07T16:08:37.614Z",
           "category": "INFO",
           "message": "Messages d'erreur affichés : [\"Faut avoir au moin un adulte\"]",
           "details": "",
-          "raw": "[2026-12-01T15:56:25.813Z] [INFO]         Messages d'erreur affichés : [\"Faut avoir au moin un adulte\"]"
+          "raw": "[2026-12-07T16:08:37.614Z] [INFO]         Messages d'erreur affichés : [\"Faut avoir au moin un adulte\"]"
         },
         {
-          "timestamp": "2026-12-01T15:56:25.815Z",
+          "timestamp": "2026-12-07T16:08:37.616Z",
           "category": "BUG P3",
           "message": "Message de validation avec faute d'orthographe sur le champ passagers : \"Faut avoir au moin un adulte\" (manque le 's' à moins).",
           "details": "",
-          "raw": "[2026-12-01T15:56:25.815Z] [BUG P3]       Message de validation avec faute d'orthographe sur le champ passagers : \"Faut avoir au moin un adulte\" (manque le 's' à moins)."
+          "raw": "[2026-12-07T16:08:37.616Z] [BUG P3]       Message de validation avec faute d'orthographe sur le champ passagers : \"Faut avoir au moin un adulte\" (manque le 's' à moins)."
         },
         {
-          "timestamp": "2026-12-01T15:56:26.048Z",
+          "timestamp": "2026-12-07T16:08:37.988Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/validation_champs_requis.png",
-          "raw": "[2026-12-01T15:56:26.048Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/validation_champs_requis.png"
+          "raw": "[2026-12-07T16:08:37.988Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/validation_champs_requis.png"
         },
         {
-          "timestamp": "2026-12-01T15:56:26.084Z",
+          "timestamp": "2026-12-07T16:08:38.053Z",
           "category": "PASS",
-          "message": "Scénario [audit_validation_typo_ui] terminé en 16.36s",
+          "message": "Scénario [audit_validation_typo_ui] terminé en 17.86s",
           "details": "",
-          "raw": "[2026-12-01T15:56:26.084Z] [PASS]         Scénario [audit_validation_typo_ui] terminé en 16.36s"
+          "raw": "[2026-12-07T16:08:38.053Z] [PASS]         Scénario [audit_validation_typo_ui] terminé en 17.86s"
         }
       ]
     },
@@ -1027,7 +1027,7 @@
       "title": "Test 9 : Tarif groupe (2 adultes, 1 enfant, 1 bébé) + page Mon Trajet (mytrip)",
       "category": "Nouveaux modules",
       "status": "PASS",
-      "durationSec": 26.22,
+      "durationSec": 57.66,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/gestion_passagers.png",
@@ -1037,130 +1037,130 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:56:26.086Z",
+          "timestamp": "2026-12-07T16:08:38.056Z",
           "category": "INFO",
           "message": "Lancement [parcours_groupe_et_mytrip] : Test 9 : Tarif groupe (2 adultes, 1 enfant, 1 bébé) + page Mon Trajet (mytrip)",
           "details": "",
-          "raw": "[2026-12-01T15:56:26.086Z] [INFO]         Lancement [parcours_groupe_et_mytrip] : Test 9 : Tarif groupe (2 adultes, 1 enfant, 1 bébé) + page Mon Trajet (mytrip)"
+          "raw": "[2026-12-07T16:08:38.056Z] [INFO]         Lancement [parcours_groupe_et_mytrip] : Test 9 : Tarif groupe (2 adultes, 1 enfant, 1 bébé) + page Mon Trajet (mytrip)"
         },
         {
-          "timestamp": "2026-12-01T15:56:26.279Z",
+          "timestamp": "2026-12-07T16:08:38.394Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:56:26.279Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:08:38.394Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:56:30.538Z",
+          "timestamp": "2026-12-07T16:08:42.877Z",
           "category": "INFO",
           "message": "Saisie départ : \"Aéroport de Paris-Beauvais\"",
           "details": "",
-          "raw": "[2026-12-01T15:56:30.538Z] [INFO]         Saisie départ : \"Aéroport de Paris-Beauvais\""
+          "raw": "[2026-12-07T16:08:42.877Z] [INFO]         Saisie départ : \"Aéroport de Paris-Beauvais\""
         },
         {
-          "timestamp": "2026-12-01T15:56:32.933Z",
+          "timestamp": "2026-12-07T16:08:45.352Z",
           "category": "INFO",
           "message": "Départ sélectionné : Aeroportul Beauvais-Tillé (BVA) - Route de l'Aéroport, Tillé",
           "details": "",
-          "raw": "[2026-12-01T15:56:32.933Z] [INFO]         Départ sélectionné : Aeroportul Beauvais-Tillé (BVA) - Route de l'Aéroport, Tillé"
+          "raw": "[2026-12-07T16:08:45.352Z] [INFO]         Départ sélectionné : Aeroportul Beauvais-Tillé (BVA) - Route de l'Aéroport, Tillé"
         },
         {
-          "timestamp": "2026-12-01T15:56:33.555Z",
+          "timestamp": "2026-12-07T16:08:46.074Z",
           "category": "INFO",
           "message": "Saisie destination : \"Disneyland Paris\"",
           "details": "",
-          "raw": "[2026-12-01T15:56:33.555Z] [INFO]         Saisie destination : \"Disneyland Paris\""
+          "raw": "[2026-12-07T16:08:46.074Z] [INFO]         Saisie destination : \"Disneyland Paris\""
         },
         {
-          "timestamp": "2026-12-01T15:56:35.934Z",
+          "timestamp": "2026-12-07T16:08:49.090Z",
           "category": "INFO",
           "message": "Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray",
           "details": "",
-          "raw": "[2026-12-01T15:56:35.934Z] [INFO]         Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray"
+          "raw": "[2026-12-07T16:08:49.090Z] [INFO]         Destination sélectionnée : Disneyland Paris - Boulevard de Parc, Coupvray"
         },
         {
-          "timestamp": "2026-12-01T15:56:36.662Z",
+          "timestamp": "2026-12-07T16:08:49.828Z",
           "category": "INFO",
-          "message": "Date : 06/12/2026 | Heure : 12:00",
+          "message": "Date : 12/12/2026 | Heure : 12:00",
           "details": "",
-          "raw": "[2026-12-01T15:56:36.662Z] [INFO]         Date : 06/12/2026 | Heure : 12:00"
+          "raw": "[2026-12-07T16:08:49.828Z] [INFO]         Date : 12/12/2026 | Heure : 12:00"
         },
         {
-          "timestamp": "2026-12-01T15:56:37.587Z",
+          "timestamp": "2026-12-07T16:08:50.840Z",
           "category": "INFO",
           "message": "Passagers : 2 Adulte(s), 1 Enfant(s), 1 Bébé(s)",
           "details": "",
-          "raw": "[2026-12-01T15:56:37.587Z] [INFO]         Passagers : 2 Adulte(s), 1 Enfant(s), 1 Bébé(s)"
+          "raw": "[2026-12-07T16:08:50.840Z] [INFO]         Passagers : 2 Adulte(s), 1 Enfant(s), 1 Bébé(s)"
         },
         {
-          "timestamp": "2026-12-01T15:56:40.526Z",
+          "timestamp": "2026-12-07T16:08:53.991Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:56:40.526Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:08:53.991Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:56:40.612Z",
+          "timestamp": "2026-12-07T16:08:54.316Z",
           "category": "INFO",
           "message": "Clic sur Rechercher",
           "details": "",
-          "raw": "[2026-12-01T15:56:40.612Z] [INFO]         Clic sur Rechercher"
+          "raw": "[2026-12-07T16:08:54.316Z] [INFO]         Clic sur Rechercher"
         },
         {
-          "timestamp": "2026-12-01T15:56:42.764Z",
-          "category": "RÉSEAU / 404",
-          "message": "Appel API en 404 détecté",
-          "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:56:42.764Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
-        },
-        {
-          "timestamp": "2026-12-01T15:56:42.865Z",
+          "timestamp": "2026-12-07T16:08:56.703Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:56:42.865Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:08:56.703Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:56:44.177Z",
+          "timestamp": "2026-12-07T16:08:57.788Z",
+          "category": "RÉSEAU / 404",
+          "message": "Appel API en 404 détecté",
+          "details": "https://api.ozeroute.com/v1/common/promo",
+          "raw": "[2026-12-07T16:08:57.788Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+        },
+        {
+          "timestamp": "2026-12-07T16:08:58.981Z",
           "category": "PASS",
-          "message": "8 offre(s) affichée(s) — Best price | Navette Economique | 96,62 € | Best comfort | Transfert privé | Searching...",
+          "message": "6 offre(s) affichée(s) — Best price | Navette Economique | 96,62 € | Best comfort | Transfert privé | Searching...",
           "details": "",
-          "raw": "[2026-12-01T15:56:44.177Z] [PASS]         8 offre(s) affichée(s) — Best price | Navette Economique | 96,62 € | Best comfort | Transfert privé | Searching..."
+          "raw": "[2026-12-07T16:08:58.981Z] [PASS]         6 offre(s) affichée(s) — Best price | Navette Economique | 96,62 € | Best comfort | Transfert privé | Searching..."
         },
         {
-          "timestamp": "2026-12-01T15:56:44.311Z",
+          "timestamp": "2026-12-07T16:08:59.691Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/gestion_passagers.png",
-          "raw": "[2026-12-01T15:56:44.311Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/gestion_passagers.png"
+          "raw": "[2026-12-07T16:08:59.691Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/gestion_passagers.png"
         },
         {
-          "timestamp": "2026-12-01T15:56:44.312Z",
+          "timestamp": "2026-12-07T16:08:59.694Z",
           "category": "INFO",
           "message": "Navigation vers : https://mytrip.ozeroute.com",
           "details": "",
-          "raw": "[2026-12-01T15:56:44.312Z] [INFO]         Navigation vers : https://mytrip.ozeroute.com"
+          "raw": "[2026-12-07T16:08:59.694Z] [INFO]         Navigation vers : https://mytrip.ozeroute.com"
         },
         {
-          "timestamp": "2026-12-01T15:56:51.975Z",
+          "timestamp": "2026-12-07T16:09:35.325Z",
           "category": "PASS",
           "message": "Mon Trajet vérifié : API /orders/exists -> { exist: false } et message client affiché",
           "details": "",
-          "raw": "[2026-12-01T15:56:51.975Z] [PASS]         Mon Trajet vérifié : API /orders/exists -> { exist: false } et message client affiché"
+          "raw": "[2026-12-07T16:09:35.325Z] [PASS]         Mon Trajet vérifié : API /orders/exists -> { exist: false } et message client affiché"
         },
         {
-          "timestamp": "2026-12-01T15:56:52.283Z",
+          "timestamp": "2026-12-07T16:09:35.680Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/mytrip_verification.png",
-          "raw": "[2026-12-01T15:56:52.283Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/mytrip_verification.png"
+          "raw": "[2026-12-07T16:09:35.680Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/mytrip_verification.png"
         },
         {
-          "timestamp": "2026-12-01T15:56:52.305Z",
+          "timestamp": "2026-12-07T16:09:35.715Z",
           "category": "PASS",
-          "message": "Scénario [parcours_groupe_et_mytrip] terminé en 26.22s",
+          "message": "Scénario [parcours_groupe_et_mytrip] terminé en 57.66s",
           "details": "",
-          "raw": "[2026-12-01T15:56:52.305Z] [PASS]         Scénario [parcours_groupe_et_mytrip] terminé en 26.22s"
+          "raw": "[2026-12-07T16:09:35.715Z] [PASS]         Scénario [parcours_groupe_et_mytrip] terminé en 57.66s"
         }
       ]
     },
@@ -1169,7 +1169,7 @@
       "title": "Test 10 : Vérification API (CORS, headers de sécurité et blocage pub Stripe)",
       "category": "Sécurité & API",
       "status": "PASS",
-      "durationSec": 10.39,
+      "durationSec": 14.62,
       "anomalyDetected": true,
       "anomalyDetails": "1) CORS permissif sur api.ozeroute.com : reflète Origin=\"https://evil-external-site.com\" avec Access-Control-Allow-Credentials=true. 2) Headers de sécurité absents sur mytrip.ozeroute.com (XFO, CSP, HSTS, XCTO) et partner.ozeroute.com/fr (XFO, CSP, HSTS, XCTO).",
       "screenshot": "../screenshots/affichage_responsive.png",
@@ -1178,214 +1178,193 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:56:52.307Z",
+          "timestamp": "2026-12-07T16:09:35.717Z",
           "category": "INFO",
           "message": "Lancement [audit_securite_api_cors] : Test 10 : Vérification API (CORS, headers de sécurité et blocage pub Stripe)",
           "details": "",
-          "raw": "[2026-12-01T15:56:52.307Z] [INFO]         Lancement [audit_securite_api_cors] : Test 10 : Vérification API (CORS, headers de sécurité et blocage pub Stripe)"
+          "raw": "[2026-12-07T16:09:35.717Z] [INFO]         Lancement [audit_securite_api_cors] : Test 10 : Vérification API (CORS, headers de sécurité et blocage pub Stripe)"
         },
         {
-          "timestamp": "2026-12-01T15:56:52.523Z",
+          "timestamp": "2026-12-07T16:09:36.006Z",
           "category": "INFO",
           "message": "Exécution de l'audit de sécurité HTTP/CORS sur api.ozeroute.com et sous-domaines...",
           "details": "",
-          "raw": "[2026-12-01T15:56:52.523Z] [INFO]         Exécution de l'audit de sécurité HTTP/CORS sur api.ozeroute.com et sous-domaines..."
+          "raw": "[2026-12-07T16:09:36.006Z] [INFO]         Exécution de l'audit de sécurité HTTP/CORS sur api.ozeroute.com et sous-domaines..."
         },
         {
-          "timestamp": "2026-12-01T15:56:53.738Z",
+          "timestamp": "2026-12-07T16:09:40.967Z",
           "category": "SÉCURITÉ P1",
           "message": "1) CORS permissif sur api.ozeroute.com : reflète Origin=\"https://evil-external-site.com\" avec Access-Control-Allow-Credentials=true. 2) Headers de sécurité absents sur mytrip.ozeroute.com (XFO, CSP, HSTS, XCTO) et partner.ozeroute.com/fr (XFO, CSP, HSTS, XCTO).",
           "details": "",
-          "raw": "[2026-12-01T15:56:53.738Z] [SÉCURITÉ P1]  1) CORS permissif sur api.ozeroute.com : reflète Origin=\"https://evil-external-site.com\" avec Access-Control-Allow-Credentials=true. 2) Headers de sécurité absents sur mytrip.ozeroute.com (XFO, CSP, HSTS, XCTO) et partner.ozeroute.com/fr (XFO, CSP, HSTS, XCTO)."
+          "raw": "[2026-12-07T16:09:40.967Z] [SÉCURITÉ P1]  1) CORS permissif sur api.ozeroute.com : reflète Origin=\"https://evil-external-site.com\" avec Access-Control-Allow-Credentials=true. 2) Headers de sécurité absents sur mytrip.ozeroute.com (XFO, CSP, HSTS, XCTO) et partner.ozeroute.com/fr (XFO, CSP, HSTS, XCTO)."
         },
         {
-          "timestamp": "2026-12-01T15:56:53.756Z",
+          "timestamp": "2026-12-07T16:09:41.003Z",
           "category": "INFO",
-          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDUvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
+          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTEvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
           "details": "",
-          "raw": "[2026-12-01T15:56:53.756Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDUvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
+          "raw": "[2026-12-07T16:09:41.003Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTEvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
         },
         {
-          "timestamp": "2026-12-01T15:56:56.390Z",
+          "timestamp": "2026-12-07T16:09:43.384Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:56:56.390Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:09:43.384Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:56:57.547Z",
+          "timestamp": "2026-12-07T16:09:44.740Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:56:57.547Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:09:44.740Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:56:58.134Z",
+          "timestamp": "2026-12-07T16:09:45.082Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:56:58.134Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:09:45.082Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:56:58.677Z",
+          "timestamp": "2026-12-07T16:09:45.934Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:56:58.677Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:45.934Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:56:58.686Z",
+          "timestamp": "2026-12-07T16:09:45.966Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:56:58.686Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:45.966Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:56:59.181Z",
+          "timestamp": "2026-12-07T16:09:46.140Z",
           "category": "PASS",
-          "message": "7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €",
+          "message": "6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching...",
           "details": "",
-          "raw": "[2026-12-01T15:56:59.181Z] [PASS]         7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €"
+          "raw": "[2026-12-07T16:09:46.140Z] [PASS]         6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching..."
         },
         {
-          "timestamp": "2026-12-01T15:56:59.262Z",
+          "timestamp": "2026-12-07T16:09:46.456Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/affichage_responsive.png",
-          "raw": "[2026-12-01T15:56:59.262Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/affichage_responsive.png"
+          "raw": "[2026-12-07T16:09:46.456Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/affichage_responsive.png"
         },
         {
-          "timestamp": "2026-12-01T15:56:59.296Z",
+          "timestamp": "2026-12-07T16:09:46.558Z",
           "category": "INFO",
           "message": "Clic sur le bouton \"Choisir\"",
           "details": "",
-          "raw": "[2026-12-01T15:56:59.296Z] [INFO]         Clic sur le bouton \"Choisir\""
+          "raw": "[2026-12-07T16:09:46.558Z] [INFO]         Clic sur le bouton \"Choisir\""
         },
         {
-          "timestamp": "2026-12-01T15:56:59.652Z",
+          "timestamp": "2026-12-07T16:09:47.242Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:56:59.652Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:47.242Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:56:59.669Z",
+          "timestamp": "2026-12-07T16:09:47.601Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:56:59.669Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:47.601Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.370Z",
+          "timestamp": "2026-12-07T16:09:48.019Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.370Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.019Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.422Z",
+          "timestamp": "2026-12-07T16:09:48.555Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.422Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.555Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.602Z",
+          "timestamp": "2026-12-07T16:09:48.650Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.602Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.650Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.607Z",
+          "timestamp": "2026-12-07T16:09:48.763Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.607Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.763Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.613Z",
+          "timestamp": "2026-12-07T16:09:48.772Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.613Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.772Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.616Z",
+          "timestamp": "2026-12-07T16:09:48.776Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.616Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.776Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:00.744Z",
+          "timestamp": "2026-12-07T16:09:48.897Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:00.744Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:48.897Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:01.408Z",
+          "timestamp": "2026-12-07T16:09:49.765Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:01.408Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:49.765Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:01.504Z",
+          "timestamp": "2026-12-07T16:09:49.766Z",
           "category": "TIERS / BLOCAGE",
           "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
           "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:01.504Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
+          "raw": "[2026-12-07T16:09:49.766Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
         },
         {
-          "timestamp": "2026-12-01T15:57:01.582Z",
-          "category": "TIERS / BLOCAGE",
-          "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
-          "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:01.582Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
-        },
-        {
-          "timestamp": "2026-12-01T15:57:01.989Z",
-          "category": "TIERS / BLOCAGE",
-          "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
-          "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:01.989Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
-        },
-        {
-          "timestamp": "2026-12-01T15:57:02.557Z",
-          "category": "TIERS / BLOCAGE",
-          "message": "Requête Stripe Radar bloquée (simulation Adblocker)",
-          "details": "https://r.stripe.com/b",
-          "raw": "[2026-12-01T15:57:02.557Z] [TIERS / BLOCAGE] Requête Stripe Radar bloquée (simulation Adblocker) | Détails: https://r.stripe.com/b"
-        },
-        {
-          "timestamp": "2026-12-01T15:57:02.607Z",
+          "timestamp": "2026-12-07T16:09:50.275Z",
           "category": "PASS",
           "message": "Arrivée sur la page Checkout (/booking)",
           "details": "",
-          "raw": "[2026-12-01T15:57:02.607Z] [PASS]         Arrivée sur la page Checkout (/booking)"
+          "raw": "[2026-12-07T16:09:50.275Z] [PASS]         Arrivée sur la page Checkout (/booking)"
         },
         {
-          "timestamp": "2026-12-01T15:57:02.616Z",
+          "timestamp": "2026-12-07T16:09:50.307Z",
           "category": "PASS",
           "message": "Page /booking chargée — Prix total : 57,80 €",
           "details": "",
-          "raw": "[2026-12-01T15:57:02.616Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
+          "raw": "[2026-12-07T16:09:50.307Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
         },
         {
-          "timestamp": "2026-12-01T15:57:02.617Z",
+          "timestamp": "2026-12-07T16:09:50.307Z",
           "category": "PASS",
           "message": "Tunnel /booking résilient malgré le blocage Adblocker sur r.stripe.com",
           "details": "",
-          "raw": "[2026-12-01T15:57:02.617Z] [PASS]         Tunnel /booking résilient malgré le blocage Adblocker sur r.stripe.com"
+          "raw": "[2026-12-07T16:09:50.307Z] [PASS]         Tunnel /booking résilient malgré le blocage Adblocker sur r.stripe.com"
         },
         {
-          "timestamp": "2026-12-01T15:57:02.694Z",
+          "timestamp": "2026-12-07T16:09:50.333Z",
           "category": "PASS",
-          "message": "Scénario [audit_securite_api_cors] terminé en 10.39s",
+          "message": "Scénario [audit_securite_api_cors] terminé en 14.62s",
           "details": "",
-          "raw": "[2026-12-01T15:57:02.694Z] [PASS]         Scénario [audit_securite_api_cors] terminé en 10.39s"
+          "raw": "[2026-12-07T16:09:50.333Z] [PASS]         Scénario [audit_securite_api_cors] terminé en 14.62s"
         }
       ]
     },
@@ -1394,7 +1373,7 @@
       "title": "Test 11 : Validation formulaire /booking à vide (fautes 'Le champs' + message anglais)",
       "category": "Bugs trouvés",
       "status": "PASS",
-      "durationSec": 10.1,
+      "durationSec": 18.98,
       "anomalyDetected": true,
       "anomalyDetails": "Validation /booking à vide : faute \"Le champs nom/prénom est obligatoire\" + message non traduit en anglais (\"Invalid phone number\") sur interface FR.",
       "screenshot": "../screenshots/checkout_validation_errors.png",
@@ -1403,102 +1382,102 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:57:02.696Z",
+          "timestamp": "2026-12-07T16:09:50.334Z",
           "category": "INFO",
           "message": "Lancement [audit_validation_checkout_booking] : Test 11 : Validation formulaire /booking à vide (fautes 'Le champs' + message anglais)",
           "details": "",
-          "raw": "[2026-12-01T15:57:02.696Z] [INFO]         Lancement [audit_validation_checkout_booking] : Test 11 : Validation formulaire /booking à vide (fautes 'Le champs' + message anglais)"
+          "raw": "[2026-12-07T16:09:50.334Z] [INFO]         Lancement [audit_validation_checkout_booking] : Test 11 : Validation formulaire /booking à vide (fautes 'Le champs' + message anglais)"
         },
         {
-          "timestamp": "2026-12-01T15:57:02.917Z",
+          "timestamp": "2026-12-07T16:09:50.443Z",
           "category": "INFO",
-          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDYvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
+          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTIvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
           "details": "",
-          "raw": "[2026-12-01T15:57:02.917Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDYvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
+          "raw": "[2026-12-07T16:09:50.443Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTIvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
         },
         {
-          "timestamp": "2026-12-01T15:57:05.250Z",
+          "timestamp": "2026-12-07T16:10:00.760Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:57:05.250Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:10:00.760Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:57:06.998Z",
+          "timestamp": "2026-12-07T16:10:01.211Z",
+          "category": "RÉSEAU / 404",
+          "message": "Appel API en 404 détecté",
+          "details": "https://api.ozeroute.com/v1/common/promo",
+          "raw": "[2026-12-07T16:10:01.211Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+        },
+        {
+          "timestamp": "2026-12-07T16:10:02.444Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:57:06.998Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:10:02.444Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:57:07.586Z",
-          "category": "RÉSEAU / 404",
-          "message": "Appel API en 404 détecté",
-          "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:57:07.586Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
-        },
-        {
-          "timestamp": "2026-12-01T15:57:07.954Z",
+          "timestamp": "2026-12-07T16:10:03.411Z",
           "category": "PASS",
-          "message": "7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €",
+          "message": "6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching...",
           "details": "",
-          "raw": "[2026-12-01T15:57:07.954Z] [PASS]         7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €"
+          "raw": "[2026-12-07T16:10:03.411Z] [PASS]         6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching..."
         },
         {
-          "timestamp": "2026-12-01T15:57:07.988Z",
+          "timestamp": "2026-12-07T16:10:03.534Z",
           "category": "INFO",
           "message": "Clic sur le bouton \"Choisir\"",
           "details": "",
-          "raw": "[2026-12-01T15:57:07.988Z] [INFO]         Clic sur le bouton \"Choisir\""
+          "raw": "[2026-12-07T16:10:03.534Z] [INFO]         Clic sur le bouton \"Choisir\""
         },
         {
-          "timestamp": "2026-12-01T15:57:11.287Z",
+          "timestamp": "2026-12-07T16:10:07.440Z",
           "category": "PASS",
           "message": "Arrivée sur la page Checkout (/booking)",
           "details": "",
-          "raw": "[2026-12-01T15:57:11.287Z] [PASS]         Arrivée sur la page Checkout (/booking)"
+          "raw": "[2026-12-07T16:10:07.440Z] [PASS]         Arrivée sur la page Checkout (/booking)"
         },
         {
-          "timestamp": "2026-12-01T15:57:11.296Z",
+          "timestamp": "2026-12-07T16:10:07.457Z",
           "category": "PASS",
           "message": "Page /booking chargée — Prix total : 57,80 €",
           "details": "",
-          "raw": "[2026-12-01T15:57:11.296Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
+          "raw": "[2026-12-07T16:10:07.457Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
         },
         {
-          "timestamp": "2026-12-01T15:57:11.319Z",
+          "timestamp": "2026-12-07T16:10:07.534Z",
           "category": "INFO",
           "message": "Clic sur Payer avec formulaire vide pour vérifier les messages obligatoires",
           "details": "",
-          "raw": "[2026-12-01T15:57:11.319Z] [INFO]         Clic sur Payer avec formulaire vide pour vérifier les messages obligatoires"
+          "raw": "[2026-12-07T16:10:07.534Z] [INFO]         Clic sur Payer avec formulaire vide pour vérifier les messages obligatoires"
         },
         {
-          "timestamp": "2026-12-01T15:57:12.522Z",
+          "timestamp": "2026-12-07T16:10:08.889Z",
           "category": "INFO",
           "message": "Messages affichés sur /booking : Le champs nom est obligatoire | Le champs prénom est obligatoire | Ce champ est obligatoire | Numéro de téléphone | Invalid phone number | Veuillez accepter nos conditions | Veuillez saisir tous les champs obligatoires",
           "details": "",
-          "raw": "[2026-12-01T15:57:12.522Z] [INFO]         Messages affichés sur /booking : Le champs nom est obligatoire | Le champs prénom est obligatoire | Ce champ est obligatoire | Numéro de téléphone | Invalid phone number | Veuillez accepter nos conditions | Veuillez saisir tous les champs obligatoires"
+          "raw": "[2026-12-07T16:10:08.889Z] [INFO]         Messages affichés sur /booking : Le champs nom est obligatoire | Le champs prénom est obligatoire | Ce champ est obligatoire | Numéro de téléphone | Invalid phone number | Veuillez accepter nos conditions | Veuillez saisir tous les champs obligatoires"
         },
         {
-          "timestamp": "2026-12-01T15:57:12.523Z",
+          "timestamp": "2026-12-07T16:10:08.890Z",
           "category": "BUG P2",
           "message": "Validation /booking à vide : faute \"Le champs nom/prénom est obligatoire\" + message non traduit en anglais (\"Invalid phone number\") sur interface FR.",
           "details": "",
-          "raw": "[2026-12-01T15:57:12.523Z] [BUG P2]       Validation /booking à vide : faute \"Le champs nom/prénom est obligatoire\" + message non traduit en anglais (\"Invalid phone number\") sur interface FR."
+          "raw": "[2026-12-07T16:10:08.890Z] [BUG P2]       Validation /booking à vide : faute \"Le champs nom/prénom est obligatoire\" + message non traduit en anglais (\"Invalid phone number\") sur interface FR."
         },
         {
-          "timestamp": "2026-12-01T15:57:12.675Z",
+          "timestamp": "2026-12-07T16:10:09.243Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/checkout_validation_errors.png",
-          "raw": "[2026-12-01T15:57:12.675Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/checkout_validation_errors.png"
+          "raw": "[2026-12-07T16:10:09.243Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/checkout_validation_errors.png"
         },
         {
-          "timestamp": "2026-12-01T15:57:12.795Z",
+          "timestamp": "2026-12-07T16:10:09.315Z",
           "category": "PASS",
-          "message": "Scénario [audit_validation_checkout_booking] terminé en 10.10s",
+          "message": "Scénario [audit_validation_checkout_booking] terminé en 18.98s",
           "details": "",
-          "raw": "[2026-12-01T15:57:12.795Z] [PASS]         Scénario [audit_validation_checkout_booking] terminé en 10.10s"
+          "raw": "[2026-12-07T16:10:09.315Z] [PASS]         Scénario [audit_validation_checkout_booking] terminé en 18.98s"
         }
       ]
     },
@@ -1507,7 +1486,7 @@
       "title": "Test 12 : Parcours mobile (390x844) Accueil -> Offres -> /booking",
       "category": "Responsive Mobile",
       "status": "PASS",
-      "durationSec": 13.06,
+      "durationSec": 16.27,
       "anomalyDetected": false,
       "anomalyDetails": null,
       "screenshot": "../screenshots/parcours_mobile_booking.png",
@@ -1516,116 +1495,116 @@
       ],
       "logs": [
         {
-          "timestamp": "2026-12-01T15:57:12.796Z",
+          "timestamp": "2026-12-07T16:10:09.317Z",
           "category": "INFO",
           "message": "Lancement [parcours_mobile_responsive] : Test 12 : Parcours mobile (390x844) Accueil -> Offres -> /booking",
           "details": "",
-          "raw": "[2026-12-01T15:57:12.796Z] [INFO]         Lancement [parcours_mobile_responsive] : Test 12 : Parcours mobile (390x844) Accueil -> Offres -> /booking"
+          "raw": "[2026-12-07T16:10:09.317Z] [INFO]         Lancement [parcours_mobile_responsive] : Test 12 : Parcours mobile (390x844) Accueil -> Offres -> /booking"
         },
         {
-          "timestamp": "2026-12-01T15:57:12.998Z",
+          "timestamp": "2026-12-07T16:10:09.468Z",
           "category": "INFO",
           "message": "Navigation vers : https://www.ozeroute.com/",
           "details": "",
-          "raw": "[2026-12-01T15:57:12.998Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
+          "raw": "[2026-12-07T16:10:09.468Z] [INFO]         Navigation vers : https://www.ozeroute.com/"
         },
         {
-          "timestamp": "2026-12-01T15:57:17.182Z",
+          "timestamp": "2026-12-07T16:10:16.419Z",
           "category": "INFO",
           "message": "Mobile Accueil (390px) : scrollWidth=390px",
           "details": "",
-          "raw": "[2026-12-01T15:57:17.182Z] [INFO]         Mobile Accueil (390px) : scrollWidth=390px"
+          "raw": "[2026-12-07T16:10:16.419Z] [INFO]         Mobile Accueil (390px) : scrollWidth=390px"
         },
         {
-          "timestamp": "2026-12-01T15:57:17.186Z",
+          "timestamp": "2026-12-07T16:10:16.437Z",
           "category": "INFO",
-          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDYvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
+          "message": "Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTIvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9",
           "details": "",
-          "raw": "[2026-12-01T15:57:17.186Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMDYvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
+          "raw": "[2026-12-07T16:10:16.437Z] [INFO]         Navigation vers : https://www.ozeroute.com/mobilite-aeroport/reservation?q=eyJmcm9tIjp7ImlkIjoiQ2hJSkxUeU5EWXh2NWtjUmJ0YzlUWkJiRF9vIiwibmFtZSI6IlBhcmlzIEJlYXV2YWlzIEFpcnBvcnQiLCJsb2NhdGlvbiI6eyJsYXQiOjQ5LjQ1NDQ2NzcsImxuZyI6Mi4xMTE1MTExfSwiYWRkcmVzcyI6IlJ0ZSBkZSBsJ0HDqXJvcG9ydCwgNjAwMDAgVGlsbMOpIiwicG9zdGFsQ29kZSI6IjYwMDAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IlRpbGzDqSJ9LCJ0byI6eyJpZCI6IkNoSUp2ZUo2eWhrZDVrY1JZT1lRWTh2NC1sYyIsIm5hbWUiOiJEaXNuZXlsYW5kIFBhcmlzIiwibG9jYXRpb24iOnsibGF0Ijo0OC44NjczODU4LCJsbmciOjIuNzgzNTkzfSwiYWRkcmVzcyI6IkJkIGRlIFBhcmMsIDc3NzAwIENvdXB2cmF5IiwicG9zdGFsQ29kZSI6Ijc3NzAwIiwiY291bnRyeUNvZGUiOiJGUiIsImNvdW50cnlOYW1lIjoiRnJhbmNlIiwiY2l0eSI6IkNvdXB2cmF5In0sImRpcmVjdGlvbiI6IkZST00iLCJkaXJlY3Rpb25UeXBlIjoib25lX3dheSIsInBsYWNlIjpudWxsLCJleHRlbnNpb24iOm51bGwsInBhc3NlbmdlcnMiOnsiYWR1bHQiOjIsImluZmFudCI6MCwiYmFieSI6MH0sImRhdGVPZkdvIjoiMTIvMTIvMjAyNiIsInRpbWVPZkdvIjoiMTI6MDAiLCJwcm92aXNpb24iOmZhbHNlLCJwcm92aXNpb25EdXJhdGlvbiI6IiJ9"
         },
         {
-          "timestamp": "2026-12-01T15:57:19.364Z",
+          "timestamp": "2026-12-07T16:10:19.736Z",
           "category": "RÉSEAU / 404",
           "message": "Appel API en 404 détecté",
           "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:57:19.364Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+          "raw": "[2026-12-07T16:10:19.736Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
         },
         {
-          "timestamp": "2026-12-01T15:57:21.058Z",
+          "timestamp": "2026-12-07T16:10:20.481Z",
+          "category": "RÉSEAU / 404",
+          "message": "Appel API en 404 détecté",
+          "details": "https://api.ozeroute.com/v1/common/promo",
+          "raw": "[2026-12-07T16:10:20.481Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
+        },
+        {
+          "timestamp": "2026-12-07T16:10:21.401Z",
           "category": "INFO",
           "message": "Attente du chargement des véhicules...",
           "details": "",
-          "raw": "[2026-12-01T15:57:21.058Z] [INFO]         Attente du chargement des véhicules..."
+          "raw": "[2026-12-07T16:10:21.401Z] [INFO]         Attente du chargement des véhicules..."
         },
         {
-          "timestamp": "2026-12-01T15:57:21.812Z",
-          "category": "RÉSEAU / 404",
-          "message": "Appel API en 404 détecté",
-          "details": "https://api.ozeroute.com/v1/common/promo",
-          "raw": "[2026-12-01T15:57:21.812Z] [RÉSEAU / 404] Appel API en 404 détecté | Détails: https://api.ozeroute.com/v1/common/promo"
-        },
-        {
-          "timestamp": "2026-12-01T15:57:22.013Z",
+          "timestamp": "2026-12-07T16:10:22.335Z",
           "category": "PASS",
-          "message": "7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €",
+          "message": "6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching...",
           "details": "",
-          "raw": "[2026-12-01T15:57:22.013Z] [PASS]         7 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | A partir de | 175,00 €"
+          "raw": "[2026-12-07T16:10:22.335Z] [PASS]         6 offre(s) affichée(s) — Best price | Navette Economique | 57,80 € | Best comfort | Transfert privé | Searching..."
         },
         {
-          "timestamp": "2026-12-01T15:57:22.017Z",
+          "timestamp": "2026-12-07T16:10:22.339Z",
           "category": "INFO",
           "message": "Mobile Offres (390px) : scrollWidth=390px",
           "details": "",
-          "raw": "[2026-12-01T15:57:22.017Z] [INFO]         Mobile Offres (390px) : scrollWidth=390px"
+          "raw": "[2026-12-07T16:10:22.339Z] [INFO]         Mobile Offres (390px) : scrollWidth=390px"
         },
         {
-          "timestamp": "2026-12-01T15:57:22.059Z",
+          "timestamp": "2026-12-07T16:10:22.367Z",
           "category": "INFO",
           "message": "Clic sur le bouton \"Choisir\"",
           "details": "",
-          "raw": "[2026-12-01T15:57:22.059Z] [INFO]         Clic sur le bouton \"Choisir\""
+          "raw": "[2026-12-07T16:10:22.367Z] [INFO]         Clic sur le bouton \"Choisir\""
         },
         {
-          "timestamp": "2026-12-01T15:57:25.392Z",
+          "timestamp": "2026-12-07T16:10:25.511Z",
           "category": "PASS",
           "message": "Arrivée sur la page Checkout (/booking)",
           "details": "",
-          "raw": "[2026-12-01T15:57:25.392Z] [PASS]         Arrivée sur la page Checkout (/booking)"
+          "raw": "[2026-12-07T16:10:25.511Z] [PASS]         Arrivée sur la page Checkout (/booking)"
         },
         {
-          "timestamp": "2026-12-01T15:57:25.417Z",
+          "timestamp": "2026-12-07T16:10:25.518Z",
           "category": "PASS",
           "message": "Page /booking chargée — Prix total : 57,80 €",
           "details": "",
-          "raw": "[2026-12-01T15:57:25.417Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
+          "raw": "[2026-12-07T16:10:25.518Z] [PASS]         Page /booking chargée — Prix total : 57,80 €"
         },
         {
-          "timestamp": "2026-12-01T15:57:25.426Z",
+          "timestamp": "2026-12-07T16:10:25.519Z",
           "category": "INFO",
           "message": "Mobile /booking (390px) : scrollWidth=390px",
           "details": "",
-          "raw": "[2026-12-01T15:57:25.426Z] [INFO]         Mobile /booking (390px) : scrollWidth=390px"
+          "raw": "[2026-12-07T16:10:25.519Z] [INFO]         Mobile /booking (390px) : scrollWidth=390px"
         },
         {
-          "timestamp": "2026-12-01T15:57:25.429Z",
+          "timestamp": "2026-12-07T16:10:25.519Z",
           "category": "PASS",
           "message": "Aucun débordement horizontal détecté sur mobile (Accueil, Offres, /booking)",
           "details": "",
-          "raw": "[2026-12-01T15:57:25.429Z] [PASS]         Aucun débordement horizontal détecté sur mobile (Accueil, Offres, /booking)"
+          "raw": "[2026-12-07T16:10:25.519Z] [PASS]         Aucun débordement horizontal détecté sur mobile (Accueil, Offres, /booking)"
         },
         {
-          "timestamp": "2026-12-01T15:57:25.805Z",
+          "timestamp": "2026-12-07T16:10:25.565Z",
           "category": "CAPTURE",
           "message": "Capture enregistrée",
           "details": "screenshots/parcours_mobile_booking.png",
-          "raw": "[2026-12-01T15:57:25.805Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_mobile_booking.png"
+          "raw": "[2026-12-07T16:10:25.565Z] [CAPTURE]      Capture enregistrée | Détails: screenshots/parcours_mobile_booking.png"
         },
         {
-          "timestamp": "2026-12-01T15:57:25.859Z",
+          "timestamp": "2026-12-07T16:10:25.581Z",
           "category": "PASS",
-          "message": "Scénario [parcours_mobile_responsive] terminé en 13.06s",
+          "message": "Scénario [parcours_mobile_responsive] terminé en 16.27s",
           "details": "",
-          "raw": "[2026-12-01T15:57:25.859Z] [PASS]         Scénario [parcours_mobile_responsive] terminé en 13.06s"
+          "raw": "[2026-12-07T16:10:25.581Z] [PASS]         Scénario [parcours_mobile_responsive] terminé en 16.27s"
         }
       ]
     }

@@ -96,7 +96,7 @@ async function runApiTests() {
 
   // 3. Promotions actives
   await testStep('GET /v1/common/promo/list?locale=fr', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/promo/list?locale=fr`);
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/promo/list?locale=fr`);
     assert.strictEqual(res.status, 200, `Statut HTTP ${res.status}`);
     const data = await res.json();
     assert.ok(Array.isArray(data), 'La réponse JSON doit être un tableau');
@@ -104,7 +104,7 @@ async function runApiTests() {
 
   // 4. Vérification référence commande sur Mon Trajet
   await testStep('POST /v1/common/orders/exists (référence inexistante)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/orders/exists`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/orders/exists`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code: 'OZR-2026-TEST' })
@@ -133,7 +133,7 @@ async function runApiTests() {
   };
 
   await testStep('POST /v1/common/shuttles (Beauvais -> Disneyland, 2 adultes)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/shuttles`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/shuttles`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -177,7 +177,7 @@ async function runApiTests() {
   };
 
   await testStep('POST /v1/common/privates (Gare de Lyon -> CDG, nominal)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/privates`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -204,7 +204,7 @@ async function runApiTests() {
 
   // 7. Mise à disposition (provision=true) : contrôle grille 11H vs 12H
   await testStep('POST /v1/common/privates (provision=true, contrôle 11H vs 12H)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/privates`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -246,7 +246,7 @@ async function runApiTests() {
       lng: 2.3652472,
       cp: '94390'
     };
-    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/privates`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -270,7 +270,7 @@ async function runApiTests() {
 
   // 9. Test négatif payload incomplet : contrôle fuite message d'erreur PHP
   await testStep('POST /v1/common/privates (payload incomplet -> 4xx attendu)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/privates`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ provision: false, locale: 'fr' })
@@ -284,7 +284,7 @@ async function runApiTests() {
 
   // 10. Test négatif date passée (2020-01-01)
   await testStep('POST /v1/common/privates (date passée 2020-01-01 -> contrôle date)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/privates`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -307,7 +307,7 @@ async function runApiTests() {
 
   // 11. Test négatif 0 adulte
   await testStep('POST /v1/common/privates (0 adulte -> aucune offre attendue)', async () => {
-    const res = await fetch(`${config.apiUrl}/v1/common/privates`, {
+    const res = await fetchWithRetry(`${config.apiUrl}/v1/common/privates`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

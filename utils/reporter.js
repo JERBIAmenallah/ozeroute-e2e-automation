@@ -27,7 +27,10 @@ class Reporter {
     }
   }
 
-  generateReport(testResults, totalDurationSec) {
+  generateReport(testResults, totalDurationSec, opts = {}) {
+    const summaryName = opts.summaryName || 'summary.json';
+    const htmlName = opts.htmlName || 'report.html';
+
     const summary = {
       timestamp: new Date().toISOString(),
       durationSeconds: String(totalDurationSec),
@@ -38,14 +41,14 @@ class Reporter {
       scenarios: testResults
     };
 
-    const jsonPath = path.join(this.reportsDir, 'summary.json');
+    const jsonPath = path.join(this.reportsDir, summaryName);
     fs.writeFileSync(jsonPath, JSON.stringify(summary, null, 2), 'utf8');
 
     const apiResults = readJsonIfExists(path.join(this.reportsDir, 'api_results.json'));
     const benchmarkData = readJsonIfExists(path.join(this.reportsDir, 'benchmark_summary.json'));
 
     const htmlContent = this.buildHtmlReport(summary, apiResults, benchmarkData);
-    const htmlPath = path.join(this.reportsDir, 'report.html');
+    const htmlPath = path.join(this.reportsDir, htmlName);
     fs.writeFileSync(htmlPath, htmlContent, 'utf8');
 
     return { jsonPath, htmlPath, summary };
@@ -131,12 +134,16 @@ class Reporter {
       </section>
     ` : '';
 
+    const benchmarkMeasuredAt = Array.isArray(benchmarkData) && benchmarkData.length > 0 && benchmarkData[0]?.measuredAt
+      ? `Dernière exécution : ${escapeHtml(new Date(benchmarkData[0].measuredAt).toLocaleString('fr-FR'))} • `
+      : '';
+
     const benchmarkSection = Array.isArray(benchmarkData) && benchmarkData.length > 0 ? `
       <section class="panel">
         <div class="panel-head">
           <div>
             <h2>Temps de chargement mesurés (benchmark.js)</h2>
-            <p class="muted">Mesures Navigation Timing sur les pages principales Ozeroute</p>
+            <p class="muted">${benchmarkMeasuredAt}Mesures Navigation Timing sur les pages principales Ozeroute</p>
           </div>
         </div>
         <div class="table-wrap">

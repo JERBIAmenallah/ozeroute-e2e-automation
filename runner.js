@@ -30,7 +30,12 @@ async function runSuite() {
   const args = process.argv.slice(2);
   const scenarioFilter = args.find(a => a.startsWith('--scenario='))?.split('=')[1] || null;
 
-  const masterLogger = new Logger({ append: false });
+  const logFilePath = path.join(
+    __dirname,
+    'reports',
+    scenarioFilter ? 'scenario_execution.log' : 'execution.log'
+  );
+  const masterLogger = new Logger({ logFilePath, append: false });
   const reporter = new Reporter();
   const suiteStartTime = Date.now();
 
@@ -57,7 +62,7 @@ async function runSuite() {
 
   for (const scenario of activeScenarios) {
     const start = Date.now();
-    const scenarioLogger = new Logger({ append: true });
+    const scenarioLogger = new Logger({ logFilePath, append: true });
     console.log('----------------------------------------------------------------------');
     scenarioLogger.info(`Lancement [${scenario.id}] : ${scenario.title}`);
     console.log('----------------------------------------------------------------------');
@@ -363,7 +368,7 @@ async function runSuite() {
             anomalyDetails = findings.join(' ');
             scenarioLogger.log('BUG P1', anomalyDetails);
           } else {
-            scenarioLogger.pass('Aucune anomalie tarifaire Mise à disposition détectée');
+            scenarioLogger.pass(`Aucune anomalie tarifaire Mise à disposition détectée (prix affiché=${displayedAfterTamper || 'N/A'}, anomalyDetected=false)`);
           }
 
           if (scenario.expected.screenshot) {
@@ -669,7 +674,10 @@ async function runSuite() {
   const anomaliesCount = results.filter(r => r.anomalyDetected).length;
 
   masterLogger.pass(`Suite terminée : ${passedCount}/${results.length} scénarios validés, ${failedCount} échec(s), ${anomaliesCount} anomalie(s) en ${totalDurationSec}s`);
-  reporter.generateReport(results, totalDurationSec);
+  const reportOpts = scenarioFilter
+    ? { summaryName: 'scenario_summary.json', htmlName: 'scenario_report.html' }
+    : {};
+  reporter.generateReport(results, totalDurationSec, reportOpts);
 
   console.log('\n----------------------------------------------------------------------');
   console.log('                     RÉSUMÉ DE L\'EXÉCUTION QA                        ');
@@ -679,8 +687,9 @@ async function runSuite() {
   console.log(`  Échecs               : ${failedCount}`);
   console.log(`  Bugs / Failles       : ${anomaliesCount}`);
   console.log(`  Durée totale         : ${totalDurationSec}s`);
-  console.log('  Rapport HTML         : reports/report.html');
-  console.log('  Synthèse JSON        : reports/summary.json');
+  console.log(`  Rapport HTML         : reports/${reportOpts.htmlName || 'report.html'}`);
+  console.log(`  Synthèse JSON        : reports/${reportOpts.summaryName || 'summary.json'}`);
+  console.log(`  Journal d'exécution  : reports/${scenarioFilter ? 'scenario_execution.log' : 'execution.log'}`);
   console.log('----------------------------------------------------------------------\n');
 
   if (failedCount > 0) {
